@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en-GB" style="background-color:#EFE2D2 !important;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Proper Brew" />
+  <meta name="theme-color" content="#7C2D12" id="themeColorMeta" />
+  <title>Proper Brew™ — British Tea Timer</title>
+  <style>
+    /* =========================================================================
+       1. WARM BUILDER'S BREW PALETTE & HIGH SOCIETY SNOOKER BAIZE OVERRIDE
+       ========================================================================= */
+    :root {
+      --bg-canvas: #EFE2D2;
+      --bg-card: #FBF7F2;
+      --bg-tile: #F5ECE0;
+      --bg-tile-active: #FBEBD7;
+      --border-crust: #D6C1A9;
+      --border-accent: #9A4717;
+      --text-primary: #29170E;
+      --text-muted: #6E4F3D;
+      --header-bg: #7C2D12;
+      --header-text: #FFF8F0;
+      --btn-primary-bg: #9A4717;
+      --btn-primary-text: #FFF8F0;
+      --nav-bg: #FBF7F2;
+      --nav-active-bg: #FBEBD7;
+      --trivia-bg: #F7EFE4;
+      --trivia-border: #D9C3A8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.high-society {
+      --bg-canvas: #114B32;
+      --bg-card: #FDFBF7;
+      --bg-tile: #F3EFE4;
+      --bg-tile-active: #E8DFC8;
+      --border-crust: #C5A059;
+      --border-accent: #9E7B34;
+      --text-primary: #132A1E;
+      --text-muted: #466353;
+      --header-bg: #0B3623;
+      --header-text: #FDFBF7;
+      --btn-primary-bg: #114B32;
+      --btn-primary-text: #FDFBF7;
+      --nav-bg: #FDFBF7;
+      --nav-active-bg: #E8DFC8;
+      --trivia-bg: #F6F1E5;
+      --trivia-border: #C5A059;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100vw;
+      overflow: hidden;
+      background-color: #EFE2D2 !important;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.35;
+    }
+
+    body.high-society { background-color: #114B32 !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden { display: none !important; }
+    .font-serif { font-family: var(--font-serif); }
+    .font-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. ZERO-SCROLL MOBILE COCKPIT SHELL
+       ========================================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(41, 23, 14, 0.14);
+    }
+
+    .top-bar {
+      flex-shrink: 0;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid rgba(255, 248, 240, 0.18);
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 248, 240, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 0.98rem; font-weight: 800; line-height: 1.1; }
+    .brand-sub { margin: 0; font-size: 0.63rem; opacity: 0.85; font-weight: 600; }
+
+    .top-pills { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .top-pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 248, 240, 0.35);
+      background: rgba(255, 248, 240, 0.14);
+      color: var(--header-text);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .society-ribbon {
+      flex-shrink: 0;
+      background: #0B3623;
+      color: #F7E8C3;
+      border-bottom: 1px solid #C5A059;
+      padding: 4px 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .society-exit-btn {
+      appearance: none;
+      background: #C5A059;
+      color: #0B3623;
+      border: none;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       3. TAB VIEWPORT & CENTERED ZERO-SCROLL BREW COCKPIT
+       ========================================================================= */
+    .tab-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 9px 11px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tab-panel.active { display: flex; }
+
+    #tabBrew {
+      overflow: hidden;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 8px 11px;
+    }
+
+    .cockpit-card, .section-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 15px;
+      padding: 10px 11px;
+      box-shadow: 0 2px 7px rgba(41, 23, 14, 0.05);
+    }
+
+    .cockpit-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-amber { background: #FBEBD7; color: #7C2D12; border-color: #E3B587; }
+    .badge-green { background: #DCFCE7; color: #14532D; border-color: #86EFAC; }
+    .badge-red   { background: #FEE2E2; color: #881313; border-color: #FCA5A5; }
+    .badge-sky   { background: #E0F2FE; color: #0C4A6E; border-color: #7DD3FC; }
+    .badge-stone { background: var(--bg-tile); color: var(--text-muted); border-color: var(--border-crust); }
+
+    .vessel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mug-pedestal { flex: 0 0 42%; text-align: center; }
+
+    #mugLiquid, #potLiquid, #chinaLiquid, #flaskLiquid {
+      transition: fill 1s linear;
+    }
+
+    @keyframes steamRise {
+      0%   { opacity: 0.15; transform: translateY(3px); }
+      50%  { opacity: 0.65; transform: translateY(-3px); }
+      100% { opacity: 0.15; transform: translateY(-8px); }
+    }
+    .steam-wisp { animation: steamRise 2.4s ease-in-out infinite; }
+    .steam-paused { animation-play-state: paused; opacity: 0.25; }
+
+    .shade-caption {
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .timer-readout-box { flex: 1 1 58%; text-align: right; min-width: 0; }
+    .timer-digits {
+      font-size: 2.45rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .timer-meta {
+      margin-top: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .usual-bar {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-crust);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .micro-btn {
+      appearance: none;
+      background: var(--bg-tile);
+      color: var(--text-primary);
+      border: 1px solid var(--border-crust);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    .trivia-strip {
+      background: var(--trivia-bg);
+      border: 1.5px solid var(--trivia-border);
+      border-radius: 13px;
+      padding: 7px 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .trivia-kicker {
+      font-size: 0.63rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--border-accent);
+    }
+
+    .trivia-copy {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--text-primary);
+      overflow-y: auto;
+    }
+
+    .selector-pills-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .drawer-trigger-pill {
+      appearance: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 12px;
+      padding: 6px 8px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pill-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pill-val {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .cockpit-actions {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary-brew {
+      appearance: none;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-secondary-brew {
+      appearance: none;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* =========================================================================
+       4. SYMMETRICAL 5-TAB BOTTOM NAVIGATION (NEWS | DUNK | BREW | CUPBOARD | KETTLE)
+       ========================================================================= */
+    .bottom-nav {
+      flex-shrink: 0;
+      background: var(--nav-bg);
+      border-top: 1.5px solid var(--border-crust);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.24fr 1fr 1fr;
+      padding: 5px 5px calc(5px + env(safe-area-inset-bottom, 0px)) 5px;
+      gap: 3px;
+      z-index: 15;
+    }
+
+    .nav-tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .nav-tab-btn.center-hero-tab {
+      background: var(--bg-tile);
+      border-color: var(--border-crust);
+    }
+
+    .nav-tab-btn.active {
+      background: var(--nav-active-bg);
+      border-color: var(--border-accent);
+      color: var(--border-accent);
+    }
+
+    .nav-icon { font-size: 1.05rem; line-height: 1; }
+    .nav-label { font-size: 0.62rem; font-weight: 800; }
+
+    /* =========================================================================
+       5. SHARED GRIDS, TILES, METERS, LEAFLET & DRAWERS
+       ========================================================================= */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .section-title { margin: 0; font-size: 0.94rem; font-weight: 800; }
+    .section-sub { margin: 0 0 8px 0; font-size: 0.72rem; color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .tile-btn {
+      appearance: none;
+      background: var(--bg-tile);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 11px;
+      padding: 8px 9px;
+      text-align: left;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-height: 46px;
+    }
+
+    .tile-btn.active {
+      background: var(--bg-tile-active);
+      border-color: var(--border-accent);
+      box-shadow: inset 0 0 0 1px var(--border-accent);
+    }
+
+    .tile-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; width: 100%; }
+    .tile-title { font-size: 0.76rem; font-weight: 800; line-height: 1.2; }
+    .tile-chip {
+      font-size: 0.59rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(154, 71, 23, 0.12);
+      color: var(--border-accent);
+      white-space: nowrap;
+    }
+    .tile-desc { font-size: 0.66rem; color: var(--text-muted); line-height: 1.25; }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-crust);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 8px 0;
+    }
+    .meter-fill { height: 100%; transition: width 0.15s linear, background-color 0.2s ease; }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .macro-box {
+      background: var(--bg-tile);
+      border: 1px solid var(--border-crust);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+    .macro-num { font-size: 0.94rem; font-weight: 900; }
+    .macro-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 700; }
+
+    .fuel-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      margin: 6px 0;
+    }
+    .fuel-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .fuel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--bg-tile);
+      border: 1px solid var(--border-crust);
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    .region-select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-crust);
+      background: var(--bg-tile);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 42px;
+    }
+
+    .alert-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid;
+      line-height: 1.32;
+    }
+    .alert-amber { background: #FBEBD7; border-color: #DFA96E; color: #7C2D12; }
+    .alert-red   { background: #FCE6E4; border-color: #E29B94; color: #881313; }
+    .alert-green { background: #E6F5EC; border-color: #7AC498; color: #14532D; }
+
+    /* Coffee-News-style Leaflet */
+    .leaflet-sheet {
+      background: var(--bg-card);
+      border: 2px double var(--border-accent);
+      border-radius: 14px;
+      padding: 11px;
+    }
+    .leaflet-masthead {
+      border-bottom: 2px solid var(--border-accent);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .leaflet-title { margin: 0; font-size: 1.08rem; font-weight: 900; text-transform: uppercase; }
+    .leaflet-sub { margin: 2px 0 0 0; font-size: 0.65rem; font-weight: 800; color: var(--text-muted); }
+    .leaflet-section-bar {
+      background: var(--border-accent);
+      color: var(--btn-primary-text);
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin: 9px 0 6px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .soft-story { padding: 5px 0; border-bottom: 1px dashed var(--border-crust); }
+    .soft-story:last-child { border-bottom: none; padding-bottom: 0; }
+    .soft-headline { margin: 0 0 2px 0; font-size: 0.79rem; font-weight: 800; }
+    .soft-body { margin: 0; font-size: 0.71rem; color: var(--text-muted); line-height: 1.32; }
+    .classified-box {
+      background: var(--bg-tile);
+      border: 1.5px dashed var(--border-accent);
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .classified-tag { font-size: 0.58rem; font-weight: 900; text-transform: uppercase; color: var(--border-accent); }
+    .classified-copy { font-size: 0.7rem; font-weight: 700; line-height: 1.28; }
+    .horoscope-row {
+      background: var(--trivia-bg);
+      border: 1px solid var(--trivia-border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      font-size: 0.71rem;
+    }
+
+    /* Slide-Up Drawers & Modals */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .bottom-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-top: 2px solid var(--border-accent);
+      border-radius: 20px 20px 0 0;
+      padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px)) 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .sheet-handle { width: 38px; height: 4px; background: var(--border-crust); border-radius: 999px; margin: 0 auto 8px auto; }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-crust);
+    }
+    .sheet-title { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .sheet-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 8px; flex: 1 1 auto; }
+    .group-kicker {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 9px 0 5px 0;
+    }
+    .toggle-row {
+      margin-top: 8px;
+      background: var(--bg-tile);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 42px;
+    }
+    .toggle-row label { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--border-accent); }
+
+    .tier-card {
+      appearance: none;
+      width: 100%;
+      background: var(--bg-tile);
+      border: 1.5px solid var(--border-crust);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .modal-center {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .toast-pill {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1C110B;
+      color: #FFF8F0;
+      border: 1.5px solid var(--border-accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body style="background-color:#EFE2D2 !important;">
+  <!-- Screen-Reader Live Announcers -->
+  <div id="srPoliteLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="srAssertiveLive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <div class="brand-icon" id="topBrandIcon" aria-hidden="true">🫖</div>
+        <div>
+          <h1 class="brand-title font-serif" id="topAppTitle">Proper Brew™</h1>
+          <p class="brand-sub" id="topAppSub">British Tea Cockpit</p>
+        </div>
+      </div>
+      <div class="top-pills">
+        <button type="button" id="topRegionBtn" class="top-pill-btn">📍 Wiltshire</button>
+        <button type="button" id="topModeBtn" class="top-pill-btn">Standard</button>
+      </div>
+    </header>
+
+    <div id="highSocietyRibbon" class="society-ribbon hidden" role="region" aria-label="High Society Mode Active">
+      <span><span aria-hidden="true">🎩</span> High Society Mode · Pinky Angle: 42°</span>
+      <button type="button" id="exitSocietyBtn" class="society-exit-btn">Exit High Society</button>
+    </div>
+
+    <main class="tab-viewport">
+      <!-- TAB 1: NEWS ("THE WEEKLY STEEP" COFFEE-NEWS LEAFLET) -->
+      <section id="tabNews" class="tab-panel" role="tabpanel" aria-labelledby="navBtnNews">
+        <div class="leaflet-sheet">
+          <div class="leaflet-masthead">
+            <div>
+              <h2 class="leaflet-title font-serif" id="newsMastheadTitle">THE WEEKLY STEEP</h2>
+              <p class="leaflet-sub" id="newsMastheadSub">Single-Sheet Café Edition · Free While Kettle Boils</p>
+            </div>
+            <button type="button" id="shuffleNewsBtn" class="micro-btn" aria-label="Shuffle Tea News edition">Next Edition <span aria-hidden="true">↻</span></button>
+          </div>
+
+          <div class="leaflet-section-bar">
+            <span id="softNewsHeader">Aggressively Soft News</span>
+            <span>Zero Jeopardy</span>
+          </div>
+          <div id="softNewsList"></div>
+
+          <div class="leaflet-section-bar">
+            <span id="nowhereHeader">What's Happening (Nowhere Near You)</span>
+            <span id="nowhereTargetTag">350+ Miles Away</span>
+          </div>
+          <p id="nowhereSubnote" style="margin:0 0 6px 0; font-size:0.68rem; font-weight:700; color:var(--text-muted);"></p>
+          <div id="nowhereEventsList"></div>
+
+          <div class="leaflet-section-bar">
+            <span id="classifiedsHeader">Café Table Classifieds</span>
+            <span>Your Ad Here</span>
+          </div>
+          <div id="classifiedsGrid" class="grid-2"></div>
+
+          <div class="leaflet-section-bar">
+            <span id="horoscopeHeader">Tea-Leaf Horoscopes</span>
+            <span>Mug Bottom Reading</span>
+          </div>
+          <div id="horoscopeList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DUNK (ORDERED: BREW MODES -> BISCUIT TIMER -> MACRO -> TELEMETRY) -->
+      <section id="tabDunk" class="tab-panel" role="tabpanel" aria-labelledby="navBtnDunk">
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">1. Situational Brew Modes</h2>
+            <span id="modePanelBadge" class="badge badge-amber">Standard</span>
+          </div>
+          <p class="section-sub">Adjusts steep speed, cooling targets, and matchday surge warnings.</p>
+          <div id="modeGrid" class="grid-2" role="group" aria-label="Situational Brew Modes"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif" id="dunkCardTitle">2. Biscuit Dunk Integrity Timer</h2>
+            <span id="dunkStatusBadge" class="badge badge-green">SAFE</span>
+          </div>
+          <p class="section-sub" id="dunkCardSub">Prevents catastrophic biscuit collapse at the bottom of your mug.</p>
+          <div id="biscuitGrid" class="grid-2" role="group" aria-label="Biscuit Selection"></div>
+
+          <div id="patisserieWarning" class="alert-box alert-red hidden" role="alert">
+            <strong>Marquee Etiquette Violation:</strong> Dunking a scone or cucumber sandwich into fine bone china is grounds for immediate expulsion from the garden party.
+          </div>
+
+          <div id="dunkTimerControls" style="margin-top:8px; background:var(--bg-tile); border:1.5px solid var(--border-crust); border-radius:11px; padding:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.73rem; font-weight:800;">
+              <span id="activeBiscuitLabel">Digestive (4.0s limit)</span>
+              <span id="dunkClockReadout" class="font-mono" aria-hidden="true">4.0s</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="dunkMeterFill" class="meter-fill" style="width:100%; background:#15803D;"></div>
+            </div>
+            <button type="button" id="startDunkBtn" class="btn-primary-brew" style="width:100%; padding:8px; font-size:0.8rem;">Start Dunk Countdown</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">3. Daily Brew &amp; Macro Log</h2>
+            <button type="button" id="resetLogBtn" class="micro-btn">Clear Today</button>
+          </div>
+          <p class="section-sub">Tracks cumulative cups, caffeine, milk volume, and calories today.</p>
+          <div class="macro-grid">
+            <div class="macro-box"><div id="logCupsVal" class="macro-num font-mono">0 cups</div><div class="macro-lbl">Cups Brewed Today</div></div>
+            <div class="macro-box"><div id="logCafVal" class="macro-num font-mono">0 mg</div><div class="macro-lbl">Total Caffeine</div></div>
+            <div class="macro-box"><div id="logKcalVal" class="macro-num font-mono">0 kcal</div><div class="macro-lbl">Milk Calories</div></div>
+            <div class="macro-box"><div id="logMilkVal" class="macro-num font-mono">0 ml</div><div class="macro-lbl">Total Milk Used</div></div>
+          </div>
+          <button type="button" id="logCupBtn" class="btn-primary-brew" style="width:100%; padding:9px; font-size:0.82rem;">+ Log Current Brew to Daily Total</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif" id="gridCardTitle">4. National Grid Kettle Telemetry</h2>
+            <button type="button" id="refreshGridBtn" class="micro-btn">Refresh <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="section-sub" id="gridCardSub">Live NESO regional generation mix powering your kettle right now.</p>
+          <div id="nesoTelemetryBox">
+            <div style="display:flex; justify-content:space-between; gap:6px; font-size:0.72rem; font-weight:800;">
+              <span id="gridHeadline">Querying regional grid...</span>
+              <span id="gridCarbonBadge" class="badge badge-green font-mono">185 gCO₂/kWh</span>
+            </div>
+            <div id="gridFuelBar" class="fuel-bar" aria-hidden="true"></div>
+            <div id="gridFuelChips" class="fuel-chips"></div>
+            <div id="reserveStatusAlert" class="alert-box alert-green">
+              <strong>Dinorwig Electric Mountain:</strong> 1,320 MW pumped hydro standing by for half-time kettle surges.
+            </div>
+          </div>
+          <div id="estateTelemetryBox" class="hidden">
+            <div class="alert-box alert-green" style="margin-top:0;">
+              <strong>Estate Scullery Status:</strong> The Under-Butler is currently stoking the copper kettle below stairs. Croquet Lawn Strain: <strong>Minimal</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3 (CENTERED HERO): BREW ZERO-SCROLL COCKPIT -->
+      <section id="tabBrew" class="tab-panel active" role="tabpanel" aria-labelledby="navBtnBrew">
+        <div class="cockpit-card">
+          <div class="cockpit-status-row">
+            <span id="timerStatusBadge" class="badge badge-amber">Ready to Steep</span>
+            <span id="steepAdjBadge" class="badge badge-stone font-mono">Wiltshire +20s</span>
+          </div>
+
+          <div class="vessel-stage">
+            <div class="mug-pedestal" aria-hidden="true">
+              <svg viewBox="0 0 160 130" width="112" height="90" style="display:block; margin:0 auto;">
+                <path id="steam1" class="steam-wisp steam-paused" d="M54 24 Q49 15 56 8" fill="none" stroke="#8C6D56" stroke-width="2.4" stroke-linecap="round" />
+                <path id="steam2" class="steam-wisp steam-paused" style="animation-delay:0.75s;" d="M78 20 Q73 10 80 3" fill="none" stroke="#8C6D56" stroke-width="2.4" stroke-linecap="round" />
+                <path id="steam3" class="steam-wisp steam-paused" style="animation-delay:1.5s;" d="M102 24 Q97 15 104 8" fill="none" stroke="#8C6D56" stroke-width="2.4" stroke-linecap="round" />
+
+                <g id="svgMugGroup">
+                  <path d="M116 46 C140 46, 140 98, 116 98" fill="none" stroke="#BFA486" stroke-width="10" stroke-linecap="round" />
+                  <path d="M116 46 C140 46, 140 98, 116 98" fill="none" stroke="#FBF7F2" stroke-width="6" stroke-linecap="round" />
+                  <rect x="36" y="34" width="82" height="80" rx="13" fill="#FBF7F2" stroke="#BFA486" stroke-width="2.8" />
+                  <rect id="mugLiquid" x="40" y="46" width="74" height="64" rx="9" fill="#F5E6B8" />
+                  <path d="M78 34 Q93 27 108 42" fill="none" stroke="#6B4C3B" stroke-width="1.5" />
+                  <rect x="102" y="40" width="12" height="15" rx="2.5" fill="#9A4717" />
+                  <rect x="64" y="62" width="25" height="28" rx="4" fill="#FBF7F2" stroke="#BFA486" stroke-width="1.4" opacity="0.92" />
+                </g>
+
+                <g id="svgFlaskGroup" class="hidden">
+                  <rect x="52" y="24" width="56" height="12" rx="4" fill="#3F3F46" stroke="#18181B" stroke-width="2" />
+                  <path d="M50 36 L110 36 L104 114 Q103 118 98 118 L62 118 Q57 118 56 114 Z" fill="#D4D4D8" stroke="#52525B" stroke-width="2.5" />
+                  <path id="flaskLiquid" d="M55 48 L105 48 L100 112 L60 112 Z" fill="#F5E6B8" />
+                  <rect x="53" y="66" width="54" height="22" fill="#27272A" opacity="0.88" />
+                </g>
+
+                <g id="svgPotGroup" class="hidden">
+                  <path d="M38 84 Q18 80 14 55 L24 53 Q28 71 42 73 Z" fill="#FBF7F2" stroke="#BFA486" stroke-width="2.2" />
+                  <path d="M118 54 C142 54, 142 96, 118 96" fill="none" stroke="#BFA486" stroke-width="9" stroke-linecap="round" />
+                  <path d="M118 54 C142 54, 142 96, 118 96" fill="none" stroke="#FBF7F2" stroke-width="5.5" stroke-linecap="round" />
+                  <ellipse cx="80" cy="80" rx="42" ry="34" fill="#FBF7F2" stroke="#BFA486" stroke-width="2.6" />
+                  <ellipse id="potLiquid" cx="80" cy="82" rx="37" ry="28" fill="#F5E6B8" />
+                  <path d="M54 49 Q80 42 106 49" fill="#FBF7F2" stroke="#BFA486" stroke-width="2.6" />
+                  <circle cx="80" cy="40" r="5.5" fill="#9A4717" />
+                </g>
+
+                <g id="svgChinaGroup" class="hidden">
+                  <ellipse cx="80" cy="112" rx="56" ry="9" fill="#FDFBF7" stroke="#C5A059" stroke-width="2.5" />
+                  <path d="M114 58 C134 58, 134 90, 112 92" fill="none" stroke="#C5A059" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M42 50 Q44 106 80 106 Q116 106 118 50 Z" fill="#FDFBF7" stroke="#C5A059" stroke-width="2.5" />
+                  <path id="chinaLiquid" d="M46 58 Q48 100 80 100 Q112 100 114 58 Z" fill="#F5E6B8" />
+                  <path d="M45 55 L115 55" stroke="#C5A059" stroke-width="2" />
+                </g>
+              </svg>
+              <div id="shadeReadout" class="shade-caption">Pale Straw · 0%</div>
+            </div>
+
+            <div class="timer-readout-box">
+              <div id="timerDisplay" class="timer-digits font-mono" aria-label="Steep timer: 3 minutes and 40 seconds">03:40</div>
+              <div id="timerMetaText" class="timer-meta">Yorkshire Tea · Builder's 350ml<br/>Semi-Skimmed · Bag First</div>
+            </div>
+          </div>
+
+          <div class="usual-bar">
+            <span id="usualStatusLabel" style="font-size:0.66rem; font-weight:700; color:var(--text-muted);">Usual: Yorkshire Tea</span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" id="quickLoadUsualBtn" class="micro-btn">Load Usual</button>
+              <button type="button" id="quickSaveUsualBtn" class="micro-btn">Save Usual</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trivia-strip" role="region" aria-label="Kettle-Side Public Service Broadcast">
+          <div class="trivia-strip-head">
+            <span class="trivia-kicker" id="triviaHeaderTitle">Kettle-Side Public Service Broadcast</span>
+            <button type="button" id="nextFactBtn" class="micro-btn" aria-label="Next trivia fact">Next <span aria-hidden="true">↻</span></button>
+          </div>
+          <p id="triviaText" class="trivia-copy"></p>
+        </div>
+
+        <div class="selector-pills-row" role="group" aria-label="Brew Configuration">
+          <button type="button" id="openBrandDrawerBtn" class="drawer-trigger-pill" aria-haspopup="dialog">
+            <span class="pill-lbl"><span>Brand</span><span aria-hidden="true">▾</span></span>
+            <span id="pillBrandVal" class="pill-val">Yorkshire Tea</span>
+          </button>
+          <button type="button" id="openVesselDrawerBtn" class="drawer-trigger-pill" aria-haspopup="dialog">
+            <span class="pill-lbl"><span>Vessel</span><span aria-hidden="true">▾</span></span>
+            <span id="pillVesselVal" class="pill-val">Builder's 350ml</span>
+          </button>
+          <button type="button" id="openMilkDrawerBtn" class="drawer-trigger-pill" aria-haspopup="dialog">
+            <span class="pill-lbl"><span>Milk</span><span aria-hidden="true">▾</span></span>
+            <span id="pillMilkVal" class="pill-val">Semi-Skimmed</span>
+          </button>
+        </div>
+
+        <div class="cockpit-actions">
+          <button type="button" id="startPauseBtn" class="btn-primary-brew">Start Steep</button>
+          <button type="button" id="resetTimerBtn" class="btn-secondary-brew">Reset</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: CUPBOARD (MY USUAL, UK REGION & 7-TIER HOBNOB FUND) -->
+      <section id="tabCupboard" class="tab-panel" role="tabpanel" aria-labelledby="navBtnCupboard">
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">"My Usual" Saved Setup</h2>
+            <span class="badge badge-amber">1-Tap Brew</span>
+          </div>
+          <p id="savedUsualSummary" class="section-sub">Yorkshire Tea · Builder's Mug · Semi-Skimmed · Wiltshire &amp; Dorset</p>
+          <div class="grid-2">
+            <button type="button" id="applyUsualBtn" class="btn-primary-brew" style="padding:9px; font-size:0.8rem;">Apply My Usual</button>
+            <button type="button" id="saveUsualBtn" class="btn-secondary-brew" style="padding:9px; font-size:0.8rem;">Save Current</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">UK Region &amp; Water Chemistry</h2>
+            <span id="regionHardnessBadge" class="badge badge-red">Hard / Liquid Chalk</span>
+          </div>
+          <p class="section-sub">Select any of the 15 UK regions (zero GPS tracking required).</p>
+          <label for="regionSelect" class="sr-only">Choose UK Region</label>
+          <select id="regionSelect" class="region-select"></select>
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+            <span id="regionScumBadge" class="badge badge-amber">High Scum Risk</span>
+            <span id="regionTimeBadge" class="badge badge-stone font-mono">+20s steep</span>
+            <span id="regionNesoBadge" class="badge badge-sky">NESO Zone 12</span>
+          </div>
+          <p id="regionWaterNote" style="margin:8px 0 0 0; font-size:0.73rem; color:var(--text-muted);"></p>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">Home Screen Alpha Status</h2>
+            <span id="pwaModeBadge" class="badge badge-sky">Browser Preview</span>
+          </div>
+          <p id="pwaInstallInstructions" class="section-sub" style="margin-bottom:0;">
+            Host this file on HTTPS, open in Safari, and tap <strong>Share → Add to Home Screen</strong> for a full-screen iPhone app with custom teacup icon &amp; push alerts.
+          </p>
+          <button type="button" id="pwaInstallBtn" class="btn-primary-brew hidden" style="width:100%; margin-top:8px; padding:9px; font-size:0.8rem;">Install Proper Brew™ to Home Screen</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">The 7-Tier Hobnob Biscuit Fund</h2>
+            <span class="badge badge-green">0 Ads · 0 Paywalls</span>
+          </div>
+          <p class="section-sub">Buy the developer a pack of biscuits. Unlocks zero extra features because everything is already free.</p>
+          <div id="hobnobTiersList"></div>
+          <div id="bootDiagBadge" style="margin-top:6px; font-size:0.65rem; font-weight:700; color:var(--text-muted); text-align:center;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: KETTLE (LIMESCALE DESCALER & RESCUE ME PUSH ALERTS) -->
+      <section id="tabKettle" class="tab-panel" role="tabpanel" aria-labelledby="navBtnKettle">
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">Kettle Limescale &amp; Descaler</h2>
+            <span id="scaleStatusBadge" class="badge badge-green">Element Clean</span>
+          </div>
+          <p class="section-sub">Calculated automatically from your regional water calcium levels and cumulative boils.</p>
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:800;">
+            <span id="scaleBoilCountLabel">14 / 45 boils since descale</span>
+            <span id="scalePctLabel" class="font-mono">31%</span>
+          </div>
+          <div class="meter-track" role="progressbar" id="scaleProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31">
+            <div id="scaleMeterFill" class="meter-fill" style="width:31%; background:#15803D;"></div>
+          </div>
+          <div id="scaleAdviceBox" class="alert-box alert-green"></div>
+          <button type="button" id="descaleResetBtn" class="btn-primary-brew" style="width:100%; margin-top:9px; padding:9px; font-size:0.82rem;">I Just Descaled My Kettle (Reset to 0%)</button>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2 class="section-title font-serif">"Rescue Me" Cold-Tea Push</h2>
+            <span id="rescueStatusBadge" class="badge badge-amber">Armed (+6m)</span>
+          </div>
+          <p class="section-sub">Fires a push alert after steeping finishes so you never forget your cuppa and end up microwaving it.</p>
+
+          <div class="toggle-row">
+            <label for="rescuePushToggle">
+              <input type="checkbox" id="rescuePushToggle" checked />
+              <span>Enable Cold-Tea Push Alert</span>
+            </label>
+            <span id="notifPermBadge" class="badge badge-stone">Ready</span>
+          </div>
+
+          <div class="toggle-row">
+            <label for="insulatedMugToggle">
+              <input type="checkbox" id="insulatedMugToggle" />
+              <span>Insulated Travel Mug (+25m delay)</span>
+            </label>
+            <span id="insulationModeBadge" class="badge badge-stone">Standard (+6m)</span>
+          </div>
+
+          <div class="toggle-row">
+            <label for="audioClinkToggle">
+              <input type="checkbox" id="audioClinkToggle" checked />
+              <span>Porcelain Spoon Clink Audio Cue</span>
+            </label>
+            <span class="badge badge-green">Eyes-Free</span>
+          </div>
+
+          <div id="rescueCountdownBanner" class="alert-box alert-green hidden"></div>
+
+          <div class="grid-2" style="margin-top:9px;">
+            <button type="button" id="requestPushPermBtn" class="btn-secondary-brew" style="padding:8px; font-size:0.76rem;">Allow Push Alerts</button>
+            <button type="button" id="testRescuePushBtn" class="btn-primary-brew" style="padding:8px; font-size:0.76rem;">Test Rescue Alert</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SYMMETRICAL 5-TAB BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" role="tablist" aria-label="Main App Navigation">
+      <button type="button" id="navBtnNews" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tabNews" data-tab="tabNews">
+        <span class="nav-icon" aria-hidden="true">📰</span>
+        <span class="nav-label" id="navLblNews">News</span>
+      </button>
+      <button type="button" id="navBtnDunk" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tabDunk" data-tab="tabDunk">
+        <span class="nav-icon" aria-hidden="true">🍪</span>
+        <span class="nav-label">Dunk</span>
+      </button>
+      <button type="button" id="navBtnBrew" class="nav-tab-btn center-hero-tab active" role="tab" aria-selected="true" aria-controls="tabBrew" data-tab="tabBrew">
+        <span class="nav-icon" aria-hidden="true">🫖</span>
+        <span class="nav-label">Brew</span>
+      </button>
+      <button type="button" id="navBtnCupboard" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tabCupboard" data-tab="tabCupboard">
+        <span class="nav-icon" aria-hidden="true">🗄️</span>
+        <span class="nav-label">Cupboard</span>
+      </button>
+      <button type="button" id="navBtnKettle" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tabKettle" data-tab="tabKettle">
+        <span class="nav-icon" aria-hidden="true">♨️</span>
+        <span class="nav-label">Kettle</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- DRAWER 1: TEA BRANDS (17 BRANDS) -->
+  <div id="brandDrawerBackdrop" class="drawer-backdrop hidden" data-close-drawer="brandDrawerBackdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="brandDrawerTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h3 id="brandDrawerTitle" class="sheet-title font-serif">Choose Tea Bag (17 Blends)</h3>
+        <button type="button" class="micro-btn" data-close-drawer="brandDrawerBackdrop">Done</button>
+      </div>
+      <div class="sheet-scroll">
+        <span class="group-kicker">Classic Brands (8)</span>
+        <div id="classicBrandGrid" class="grid-2" role="group" aria-label="Classic Tea Brands"></div>
+        <span class="group-kicker">Supermarket Own-Brands (9)</span>
+        <div id="supermarketBrandGrid" class="grid-2" role="group" aria-label="Supermarket Own-Brand Teas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 2: VESSELS, TEAPOT & ROYAL CREST TRIGGER -->
+  <div id="vesselDrawerBackdrop" class="drawer-backdrop hidden" data-close-drawer="vesselDrawerBackdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="vesselDrawerTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h3 id="vesselDrawerTitle" class="sheet-title font-serif">Vessel &amp; Teapot Mechanics</h3>
+        <button type="button" class="micro-btn" data-close-drawer="vesselDrawerBackdrop">Done</button>
+      </div>
+      <div class="sheet-scroll">
+        <span class="group-kicker">Everyday Mugs &amp; Flasks (6)</span>
+        <div id="mugGrid" class="grid-2" role="group" aria-label="Everyday Mugs and Flasks"></div>
+
+        <div id="sportsDirectWarning" class="alert-box alert-red hidden" role="alert">
+          <strong>Sports Direct Bucket (580ml+):</strong> Deploy <strong>2 tea bags</strong> or risk weak dishwater.
+        </div>
+
+        <div id="travelMugNote" class="alert-box alert-green hidden">
+          <strong>Insulated Travel Flask Active:</strong> Rescue Me cold-tea push shifts to <strong>+25 minutes</strong>.
+        </div>
+
+        <div class="toggle-row">
+          <label for="teapotToggle">
+            <input type="checkbox" id="teapotToggle" />
+            <span>Ceremonial Teapot ("One for the Pot")</span>
+          </label>
+          <span id="potBagRuleBadge" class="badge badge-amber">Mug Mode</span>
+        </div>
+
+        <div id="potOptionsSection" class="hidden" style="margin-top:8px;">
+          <div id="potGrid" class="grid-2" role="group" aria-label="Teapot Sizes"></div>
+          <div id="potRuleNote" class="alert-box alert-amber"></div>
+        </div>
+
+        <div class="toggle-row">
+          <label for="mashToggle">
+            <input type="checkbox" id="mashToggle" />
+            <span>Aggressive Spoon Mashing (-20s)</span>
+          </label>
+          <span id="mashStatusBadge" class="badge badge-stone">Unmashed</span>
+        </div>
+
+        <div style="margin-top:11px; text-align:center;">
+          <button type="button" id="royalWarrantTriggerBtn" class="micro-btn" style="padding:7px 14px; font-size:0.71rem;" aria-label="Royal Teapot Crest. Tap 5 times for secret High Society mode">
+            <span aria-hidden="true">👑</span> Royal Teapot Crest · Tap 5x for Royal Warrant
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 3: MILK & POUR SEQUENCE -->
+  <div id="milkDrawerBackdrop" class="drawer-backdrop hidden" data-close-drawer="milkDrawerBackdrop">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="milkDrawerTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h3 id="milkDrawerTitle" class="sheet-title font-serif">Milk &amp; Pour Sequence</h3>
+        <button type="button" class="micro-btn" data-close-drawer="milkDrawerBackdrop">Done</button>
+      </div>
+      <div class="sheet-scroll">
+        <span class="group-kicker">Milk Options (6)</span>
+        <div id="milkGrid" class="grid-2" role="group" aria-label="Milk Choices"></div>
+        <span class="group-kicker">Pouring Etiquette</span>
+        <div class="grid-2" role="group" aria-label="Pouring Order">
+          <button type="button" id="bagFirstTile" class="tile-btn active" aria-pressed="true">
+            <span class="tile-title">Tea Bag First</span>
+            <span class="tile-desc">Boiling water hits leaf properly.</span>
+          </button>
+          <button type="button" id="milkFirstTile" class="tile-btn" aria-pressed="false">
+            <span class="tile-title">Milk First</span>
+            <span class="tile-desc">Triggers interrogation (+35s penalty).</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILK FIRST INTERROGATION MODAL -->
+  <div id="milkFirstModal" class="modal-center hidden">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="milkModalTitle" aria-describedby="milkModalDesc">
+      <h3 id="milkModalTitle" class="font-serif" style="margin:0 0 8px 0; font-size:1.08rem; color:#881313;">Milk First Interrogation</h3>
+      <p id="milkModalDesc" style="margin:0 0 12px 0; font-size:0.79rem; font-weight:700;">
+        Pouring cold milk onto a dry tea bag coats the paper perforations in dairy fat and drops water temperature below 90°C. Proceeding adds a mandatory +35s thermal recovery penalty.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" id="cancelMilkFirstBtn" class="btn-secondary-brew" style="padding:8px 12px; font-size:0.78rem;">Bag First</button>
+        <button type="button" id="confirmMilkFirstBtn" class="btn-primary-brew" style="padding:8px 12px; font-size:0.78rem; background:#881313;">Accept +35s Penalty</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCONE PROTOCOL INTERROGATION MODAL (HIGH SOCIETY) -->
+  <div id="sconeModal" class="modal-center hidden">
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="sconeModalTitle" aria-describedby="sconeModalDesc">
+      <h3 id="sconeModalTitle" class="font-serif" style="margin:0 0 6px 0; font-size:1.1rem; color:#0B3623;">Scone Protocol Interrogation</h3>
+      <p id="sconeModalDesc" style="margin:0 0 10px 0; font-size:0.78rem; font-weight:700;">
+        Before steeping in High Society Mode, declare your allegiance in the Great Scone Schism:
+      </p>
+      <div class="grid-2">
+        <button type="button" id="cornishJamBtn" class="tile-btn">
+          <span class="tile-title">Jam First (Cornish)</span>
+          <span class="tile-desc">Jam acts as butter; cream crowns the top.</span>
+        </button>
+        <button type="button" id="devonCreamBtn" class="tile-btn">
+          <span class="tile-title">Cream First (Devon)</span>
+          <span class="tile-desc">Clotted cream base; strawberry jam atop.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastPill" class="toast-pill hidden" aria-hidden="true"></div>
+
+  <script>
+    const REGIONS = [
+      { id: "wiltshire", short: "Wiltshire", name: "Wiltshire & Dorset", hardness: "Hard / Liquid Chalk", badgeCls: "badge-red", scum: "High Scum Risk", scumCls: "badge-amber", timeAdj: 20, descaleBoils: 45, gridId: 12, reserve: "Dinorwig Electric Mountain", note: "Chalk aquifer water (~300 mg/L CaCO₃) slows polyphenol extraction and builds kettle scale fast." },
+      { id: "yorkshire", short: "Yorkshire", name: "Yorkshire & Humber", hardness: "Soft–Medium", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: 0, descaleBoils: 120, gridId: 5, reserve: "Dinorwig Electric Mountain", note: "Pennine reservoir water balanced specifically for classic Yorkshire blends." },
+      { id: "n_scotland", short: "N. Scotland", name: "North Scotland & Highlands", hardness: "Ultra-Soft", badgeCls: "badge-sky", scum: "Zero Scum Risk", scumCls: "badge-green", timeAdj: -15, descaleBoils: 220, gridId: 1, reserve: "Cruachan Hollow Mountain", note: "Peaty granite rainwater extracts tea rapidly; watch out for over-brewing." },
+      { id: "s_scotland", short: "S. Scotland", name: "South Scotland & Central Belt", hardness: "Soft", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -10, descaleBoils: 180, gridId: 2, reserve: "Cruachan Hollow Mountain", note: "Loch Katrine soft water gives crisp brightness without kettle limescale." },
+      { id: "northwest", short: "North West", name: "North West & Manchester", hardness: "Soft", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -10, descaleBoils: 175, gridId: 3, reserve: "Dinorwig Electric Mountain", note: "Lake District aqueduct supply keeps kettles spotless and steeps brisk." },
+      { id: "northeast", short: "North East", name: "North East & Newcastle", hardness: "Medium", badgeCls: "badge-amber", scum: "Moderate Scum Risk", scumCls: "badge-stone", timeAdj: 5, descaleBoils: 95, gridId: 4, reserve: "Dinorwig Electric Mountain", note: "Kielder Water blend sits right in the middle of the UK mineral scale." },
+      { id: "n_wales", short: "N. Wales", name: "North Wales & Merseyside", hardness: "Soft", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -10, descaleBoils: 170, gridId: 6, reserve: "Dinorwig Electric Mountain", note: "Directly next door to Dinorwig pumped hydro; ultra-fast extraction." },
+      { id: "s_wales", short: "S. Wales", name: "South Wales & Valleys", hardness: "Soft", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -10, descaleBoils: 170, gridId: 7, reserve: "Dinorwig Electric Mountain", note: "Brecon Beacons reservoir water produces clean, bright builder's tea." },
+      { id: "w_midlands", short: "W. Midlands", name: "West Midlands & Birmingham", hardness: "Soft–Medium", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -5, descaleBoils: 140, gridId: 8, reserve: "Dinorwig Electric Mountain", note: "Elan Valley Welsh aqueduct water keeps Birmingham kettles remarkably soft." },
+      { id: "e_midlands", short: "E. Midlands", name: "East Midlands", hardness: "Hard", badgeCls: "badge-red", scum: "High Scum Risk", scumCls: "badge-amber", timeAdj: 15, descaleBoils: 55, gridId: 9, reserve: "Dinorwig Electric Mountain", note: "Limestone groundwater requires extra steep time to punch through mineral hardness." },
+      { id: "e_anglia", short: "East Anglia", name: "East Anglia", hardness: "Very Hard", badgeCls: "badge-red", scum: "Severe Scum Risk", scumCls: "badge-red", timeAdj: 25, descaleBoils: 35, gridId: 10, reserve: "Dinorwig Electric Mountain", note: "Among Britain's hardest chalk waters (~340 mg/L). Descale kettle monthly." },
+      { id: "london", short: "London", name: "Greater London", hardness: "Hard / Thames Water", badgeCls: "badge-red", scum: "High Scum Risk", scumCls: "badge-amber", timeAdj: 20, descaleBoils: 45, gridId: 13, reserve: "Dinorwig Electric Mountain", note: "London Basin chalk water demands a patient steep and brisk stir." },
+      { id: "southeast", short: "South East", name: "South East & Kent/Sussex", hardness: "Very Hard", badgeCls: "badge-red", scum: "Severe Scum Risk", scumCls: "badge-red", timeAdj: 25, descaleBoils: 35, gridId: 14, reserve: "Dinorwig Electric Mountain", note: "South Downs chalk geology; heavy calcium carbonate slows leaf diffusion." },
+      { id: "southwest", short: "South West", name: "Devon & Cornwall", hardness: "Soft", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -10, descaleBoils: 165, gridId: 11, reserve: "Dinorwig Electric Mountain", note: "Dartmoor and Bodmin granite runoff yields soft water ideal for cream teas." },
+      { id: "ni", short: "N. Ireland", name: "Northern Ireland", hardness: "Soft–Medium", badgeCls: "badge-green", scum: "Low Scum Risk", scumCls: "badge-green", timeAdj: -5, descaleBoils: 130, gridId: null, reserve: "Belfast SONI Reserve", note: "Mourne Mountains water supply paired with rich Irish breakfast blends." }
+    ];
+
+    const SITUATIONAL_MODES = [
+      { id: "standard", short: "Standard", title: "Standard Brew", desc: "Balanced everyday extraction.", mult: 1.0, addSec: 0 },
+      { id: "matchday", short: "Matchday", title: "Matchday Surge", desc: "Halves steep for half-time rush.", mult: 0.5, addSec: 0 },
+      { id: "kids", short: "Kids' Brew", title: "Kids’ Brew", desc: "Short steep + extra milk cooling.", mult: 0.35, addSec: 0 },
+      { id: "tradesperson", short: "Tradesperson", title: "Tradesperson Panic", desc: "Fast builder's extraction + 15s.", mult: 0.75, addSec: 15 }
+    ];
+
+    const CLASSIC_BRANDS = [
+      { id: "yorkshire", name: "Yorkshire Tea", tag: "Square", baseSec: 200, caf: 54, desc: "Proper northern blend built for any water." },
+      { id: "yorkshire_gold", name: "Yorkshire Gold", tag: "Gold", baseSec: 210, caf: 58, desc: "Assam, Kenyan & Rwandan top-grade leaves." },
+      { id: "pg_tips", name: "PG Tips", tag: "Pyramid", baseSec: 175, caf: 50, desc: "3D pyramid mesh speeds up water flow." },
+      { id: "tetley", name: "Tetley", tag: "Round", baseSec: 185, caf: 48, desc: "Classic drawstring-free round soft bag." },
+      { id: "twinings", name: "Twinings English Breakfast", tag: "Bright", baseSec: 195, caf: 52, desc: "Golden, brisk blend suited to lighter milk." },
+      { id: "earl_grey", name: "Twinings Earl Grey", tag: "Bergamot", baseSec: 180, caf: 44, desc: "Scented with Calabrian bergamot citrus oil." },
+      { id: "clipper", name: "Clipper Organic", tag: "Unbleached", baseSec: 215, caf: 46, desc: "Unbleached plant-based bag; needs +15s." },
+      { id: "barrys", name: "Barry's Gold Blend", tag: "Cork", baseSec: 205, caf: 57, desc: "Rich East African & Assam powerhouse." }
+    ];
+
+    const SUPERMARKET_BRANDS = [
+      { id: "coop_99", name: "Co-op 99 Tea", tag: "Fairtrade", baseSec: 195, caf: 52, desc: "Iconic 1950s blend; punchy and Fairtrade." },
+      { id: "waitrose_gold", name: "Waitrose Gold", tag: "Kenyan", baseSec: 205, caf: 55, desc: "Bright, full-bodied leaves; feels middle-class." },
+      { id: "morrisons_red", name: "Morrisons Red Label", tag: "Savvy", baseSec: 190, caf: 50, desc: "Dependable Yorkshire-packed everyday value." },
+      { id: "aldi", name: "Aldi Diplomat Red Label", tag: "Value King", baseSec: 190, caf: 51, desc: "Blind-taste award winner at pennies per bag." },
+      { id: "lidl", name: "Lidl Knightsbridge Gold", tag: "Gold", baseSec: 195, caf: 53, desc: "Punchy Kenyan-Assam everyday bargain." },
+      { id: "tesco", name: "Tesco Finest English Breakfast", tag: "Finest", baseSec: 200, caf: 52, desc: "Smoother malt notes with moderate briskness." },
+      { id: "sainsburys", name: "Sainsbury's Red Label", tag: "Classic", baseSec: 190, caf: 49, desc: "Reliable mid-week office cupboard staple." },
+      { id: "asda", name: "Asda Extra Special", tag: "Rich", baseSec: 195, caf: 51, desc: "Quick-infusing Assam & Kenyan blend." },
+      { id: "ms_gold", name: "M&S Gold", tag: "Posh", baseSec: 205, caf: 55, desc: "Rich copper colour; demands a decent biscuit." }
+    ];
+
+    const MUG_VESSELS = [
+      { id: "tiny_office", name: "Tiny Office Mug", short: "Office 200ml", ml: 200, adjSec: -15, insulated: false, desc: "Passive-aggressive meeting cup." },
+      { id: "standard_mug", name: "Standard Mug", short: "Standard 250ml", ml: 250, adjSec: -10, insulated: false, desc: "Polite guest ceramic." },
+      { id: "builders_mug", name: "Builder's Mug", short: "Builder's 350ml", ml: 350, adjSec: 10, insulated: false, desc: "The British gold standard." },
+      { id: "travel_flask", name: "Insulated Travel Mug", short: "Travel 420ml", ml: 420, adjSec: 15, insulated: true, desc: "Vacuum insulated (+25m Rescue push)." },
+      { id: "pint_mug", name: "Pint Mug", short: "Pint 568ml", ml: 568, adjSec: 25, insulated: false, desc: "Serious morning commitment." },
+      { id: "sports_direct", name: "Sports Direct Giant", short: "Sports Dir 580ml", ml: 580, adjSec: 35, insulated: false, desc: "Requires 2 bags & wrist strength." }
+    ];
+
+    const POT_VESSELS = [
+      { id: "pot_2", name: "2-Cup Pot", short: "2-Cup Pot", ml: 500, cups: 2, adjSec: 20, desc: "Cosy afternoon brew." },
+      { id: "pot_4", name: "4-Cup Pot", short: "4-Cup Pot", ml: 1000, cups: 4, adjSec: 35, desc: "Sunday family table." },
+      { id: "pot_6", name: "6-Cup Pot", short: "6-Cup Pot", ml: 1500, cups: 6, adjSec: 50, desc: "Vicarage garden party." }
+    ];
+
+    const MILKS = [
+      { id: "semi", name: "Semi-Skimmed", ml: 30, kcal: 14, hex: "#C88A55", desc: "Green top · Classic balance." },
+      { id: "whole", name: "Whole Milk", ml: 30, kcal: 20, hex: "#D29966", desc: "Blue top · Velvety richness." },
+      { id: "skimmed", name: "Skimmed", ml: 30, kcal: 10, hex: "#BA7844", desc: "Red top · Maximum tea colour." },
+      { id: "oat", name: "Oat Milk", ml: 35, kcal: 18, hex: "#CFA072", desc: "Creamy cereal sweetness." },
+      { id: "soya", name: "Soya Milk", ml: 30, kcal: 12, hex: "#C79667", desc: "High protein · Watch curdle." },
+      { id: "black", name: "Black / No Milk", ml: 0, kcal: 0, hex: "#6B280D", desc: "Pure unadulterated mahogany." }
+    ];
+
+    const BISCUITS = [
+      { id: "rich_tea", name: "Rich Tea", sec: 2.5, desc: "High-risk structural integrity." },
+      { id: "digestive", name: "Digestive", sec: 4.0, desc: "Dependable wheaty absorption." },
+      { id: "hobnob", name: "Hobnob", sec: 6.5, desc: "Oat-armoured SAS dunker." },
+      { id: "custard_cream", name: "Custard Cream", sec: 3.5, desc: "Vanilla fondant shield." },
+      { id: "bourbon", name: "Bourbon", sec: 4.5, desc: "Double-chocolate brick." },
+      { id: "jaffa", name: "Jaffa Cake", sec: 1.5, desc: "Legally a cake · Sponge collapse." }
+    ];
+
+    const PATISSERIE_ITEMS = [
+      { id: "cucumber", name: "Cucumber Sandwich", sec: 0.0, desc: "Crusts removed · Never dunked." },
+      { id: "victoria", name: "Victoria Sponge", sec: 0.0, desc: "Raspberry jam & buttercream." },
+      { id: "scone", name: "Warm Fruit Scone", sec: 0.0, desc: "Requires Jam/Cream protocol." }
+    ];
+
+    const HOBNOB_TIERS = [
+      { name: "Tesco Rich Tea", price: "55p", desc: "One-dip precision morale boost." },
+      { name: "McVitie's Digestives", price: "£1.85", desc: "The undisputed office currency." },
+      { name: "Chocolate Hobnobs (Twin Pack)", price: "£3.50", desc: "Heavy-duty coding sustenance." },
+      { name: "M&S Belgian Biscuit Tin", price: "£7.50", desc: "Christmas-in-July luxury." },
+      { name: "Border Luxury Sharing Box", price: "£14.00", desc: "Dark chocolate gingers included." },
+      { name: "Harrods Heritage Shortbread", price: "£21.50", desc: "Posh butter-heavy fuel." },
+      { name: "Fortnum & Mason Royal Blend Tin", price: "£27.95", desc: "Peak aristocratic tea patronage." }
+    ];
+
+    const FUEL_META = {
+      wind: { label: "Wind", color: "#0284C7" },
+      gas: { label: "Gas", color: "#D97706" },
+      nuclear: { label: "Nuclear", color: "#7C3AED" },
+      hydro: { label: "Hydro", color: "#059669" },
+      solar: { label: "Solar", color: "#EAB308" },
+      biomass: { label: "Biomass", color: "#65A30D" },
+      imports: { label: "Imports", color: "#64748B" },
+      coal: { label: "Coal", color: "#292524" },
+      other: { label: "Other", color: "#78716C" }
+    };
+
+    const PRIORITY_FACTS = [
+      "Sir Stephen Fry's grandfather, Martin Neumann, emigrated from Hungary to Bury St Edmunds before World War II to help develop and grow British sugar beet.",
+      "Tea leaves from India and China, sugar from the Caribbean, porcelain from East Asia, and milk from Holstein-Friesian cows: 'PEOPLE ON BOATS, TOMMY' literally built the British cuppa."
+    ];
+
+    const STANDARD_TRIVIA = [
+      ...PRIORITY_FACTS,
+      "Tea is wet.",
+      "A mug has a handle so you do not hold the hot bit.",
+      "If you do not put a tea bag in the mug, you have made hot water.",
+      "St George, the patron saint of England, was a Roman soldier born in Cappadocia (modern-day Turkey) who never visited England.",
+      "Portuguese princess Catherine of Braganza introduced tea-drinking to the English royal court in 1662 with a chest of tea in her dowry.",
+      "Fish and chips was brought to Britain in the 19th century by Sephardic Jewish immigrants from Portugal and Spain, and Eastern European Ashkenazi Jews.",
+      "Chicken Tikka Masala—routinely voted Britain's favourite dish—was invented in Glasgow in the 1970s by Bangladeshi-born chef Ali Ahmed Aslam.",
+      "Until 1917, the British Royal Family's surname was Saxe-Coburg and Gotha before King George V changed it to Windsor during WWI.",
+      "The English word 'tea' comes from the Min Nan Hokkien Chinese dialect word 'tê', brought to Europe by Dutch traders from Fujian.",
+      "The word 'biscuit' comes from the Old French 'bescuit' (and Latin 'bis coctus'), meaning 'twice-cooked'.",
+      "Every British Challenger 2 main battle tank has a Boiling Vessel (BV) inside the turret so crews can brew tea under armour.",
+      "ISO 3103 is an official international standard specifying how to brew tea for sensory testing—and won the 1999 Ig Nobel Prize.",
+      "In 1991, McVitie's baked a giant 12-inch Jaffa Cake at a UK VAT tribunal to prove it hardens like a cake rather than softening like a biscuit.",
+      "Dinorwig Power Station inside Elidir Fawr mountain in North Wales surges from 0 to 1,320 MW in 16 seconds during half-time kettle spikes.",
+      "The largest UK 'TV pickup' surge happened on 4 July 1990 after England lost on penalties, spiking demand by 2.8 GW (~1.12 million kettles).",
+      "Tea bags were invented accidentally in 1908 by New York merchant Thomas Sullivan, whose customers dunked his silk sample pouches whole.",
+      "George Orwell published 11 strict rules for making tea in the Evening Standard in 1946, including 'tea should be strong' and 'no sugar'.",
+      "Harrogate in North Yorkshire grows zero commercial tea; Yorkshire Tea blends leaves from Assam, Kenya, and Rwanda.",
+      "Black tea, green tea, white tea, and oolong all come from the exact same plant species: Camellia sinensis."
+    ];
+
+    const HIGH_SOCIETY_TRIVIA = [
+      "Anna Russell, 7th Duchess of Bedford, invented 'Afternoon Tea' around 1840 at Woburn Abbey to cure her late-afternoon 'sinking feeling'.",
+      "In 18th-century drawing rooms, milk was poured first solely so boiling water would not crack fragile, expensive Chinese porcelain.",
+      "One must stir one's teacup strictly in a north-to-south motion—never circular—and never clink the spoon against the bone china rim.",
+      "Extending the little finger while holding a teacup is actually considered a Victorian faux pas; true etiquette keeps all fingers curved inward.",
+      "At Royal Garden Parties at Buckingham Palace, roughly 27,000 cups of tea and 20,000 slices of cake are served in a single afternoon."
+    ];
+
+    const SOFT_NEWS_POOL = [
+      { head: "Swindon Man Guesses Exact Milk-to-Water Ratio on First Pour", body: "Witnesses confirmed the splash achieved textbook digestive-biscuit tan without requiring a corrective fridge top-up." },
+      { head: "Local Pigeon Stares at Dropped Rich Tea for 45 Seconds Before Departing", body: "The biscuit had absorbed three seconds of lukewarm builder's tea, rendering it structurally unappealing to avian scavengers." },
+      { head: "Roundabout Hedge Confirmed Four Millimetres Taller Since October", body: "Passers-by waiting at the pelican crossing agreed the shrubbery looks 'fairly tidy, all things considered.'" },
+      { head: "Kettle Reaches Rolling Boil Three Seconds Earlier Than Predicted", body: "Experts attribute the brisk performance to slightly lower ambient kitchen humidity and a freshly descaled element." },
+      { head: "Office Spoon Returns to Cutlery Drawer After Two-Week Absence", body: "The teaspoon, bearing faint traces of an instant coffee stirrer, was quietly reinstated beside the forks." },
+      { head: "Mild Drizzle Expected Between 2:14 PM and 2:19 PM", body: "Washing-line owners are advised to look out the kitchen window pensively before leaving towels out anyway." }
+    ];
+
+    const CLASSIFIEDS_POOL = [
+      { tag: "YOUR AD HERE", copy: "Reach up to 4 people waiting for a kettle to boil. Call Brenda on extension 4." },
+      { tag: "LOST & FOUND", copy: "LOST: One white 'World's Okayest Boss' mug, last seen near the photocopier." },
+      { tag: "LOCAL SERVICES", copy: "DAVE'S SHED REMOVALS — We Have a Tarpaulin & Two Bungee Cords. No Sundays." },
+      { tag: "SWAP SHOP", copy: "WILL SWAP: Half a box of decaf tea bags (opened) for two working AA batteries." },
+      { tag: "COMMUNITY NOTICE", copy: "TUESDAY IS BIN DAY in parts of Oxfordshire. Put the green one out, not the blue." },
+      { tag: "TUITION", copy: "LEARN TO WHISTLE LIKE A KETTLE — Beginner classes Thursdays above the chippy." }
+    ];
+
+    const HOROSCOPES_POOL = [
+      { sign: "Gemini", text: "You will put the kettle on, walk into another room, and forget why you went in there." },
+      { sign: "Taurus", text: "A stubborn tea bag tag will briefly dip into your mug. Resist fishing it out with bare fingers." },
+      { sign: "Leo", text: "Someone in your household will ask 'Since you're up...' just as your backside touches the sofa." },
+      { sign: "Virgo", text: "You will discover a lukewarm half-cuppa behind your monitor from approximately 11:15 AM." },
+      { sign: "Scorpio", text: "The biscuit tin feels heavy, yet contains only three broken Rich Teas and a sewing kit." },
+      { sign: "Capricorn", text: "Your milk carton has precisely enough for one proper brew and 4ml of useless puddle." }
+    ];
+
+    const INVERSE_GEO_DISPATCHES = {
+      cornwall_devon: {
+        targetLabel: "Devon & Cornwall",
+        items: [
+          { head: "St Ives Tea Room Serves 1,000 Cream Teas in Single Shift", body: "Queue briefly reached the car park before easing at 4:15 PM; clotted cream reserves held firm." },
+          { head: "Bodmin Parish Council Confirms Bench Varnishing Delayed Until Tuesday", body: "A wet-paint sign remains affixed to the oak slats overlooking the duck pond." }
+        ]
+      },
+      ulster_highlands: {
+        targetLabel: "N. Ireland & Highlands",
+        items: [
+          { head: "Belfast Corner Café Confirms Builders' Tea Outsells Oat Flat Whites 40-to-1", body: "Regulars noted that two-sugars in a thick white mug remains undefeated during morning drizzle." },
+          { head: "Inverness Swing Bridge Held Open Four Minutes for Unscheduled Duck Crossing", body: "Traffic resumed smoothly once a mallard and six ducklings cleared the canal towpath." }
+        ]
+      },
+      yorkshire_ne: {
+        targetLabel: "Yorkshire & North East",
+        items: [
+          { head: "Whitby Seagull Escapes With Half a Toasted Teacake; Investigation Ongoing", body: "Harbour regulars confirmed the bird showed zero remorse and immediately scouted a nearby bench." },
+          { head: "Harrogate Resident Reports Kettle Boiled Slightly Faster Than Yesterday", body: "Pennine reservoir water remains crisp, clear, and entirely unbothered by southern limescale." }
+        ]
+      },
+      anglia_kent: {
+        targetLabel: "Norfolk & Kent Coast",
+        items: [
+          { head: "Norfolk Village Noticeboard Updated With Laminated Poster About Lost Wellington Boot", body: "Size 9 green left boot last seen near the footpath stile; reward is a grateful nod." },
+          { head: "Dover Seafront Bench Receives Fresh Coat of Green Paint; Dry by Thursday", body: "Channel ferry watchers are advised to remain standing for the next 48 hours." }
+        ]
+      }
+    };
+
+    const HIGH_SOCIETY_GAZETTE = {
+      soft: [
+        { head: "Duke of Wiltshire Spotted Using Same Tea Bag Twice in Morning Room", body: "Palace insiders described the breach of aristocratic protocol as 'frankly distressing for the under-butler.'" },
+        { head: "Croquet Lawn Mowed to Precisely 11 Millimetres Ahead of Vicar's Visit", body: "Head groundskeeper confirmed the north-west wicket has been levelled using a brass spirit level." }
+      ],
+      nowhere: {
+        targetLabel: "The Lesser Shires",
+        items: [
+          { head: "Provincial Village Fete Forced to Serve Tea in Paper Cups", body: "Members of the club expressed collective shudders upon hearing no saucers were provided." },
+          { head: "Minor Baronet Caught Dunking a Ginger Nut in Public Marquee", body: "His invitation to the Henley enclosure has been placed under immediate review." }
+        ]
+      },
+      classifieds: [
+        { tag: "LOST HEIRLOOM", copy: "LOST: One Fabergé silver tea strainer between the orangery and the ha-ha." },
+        { tag: "ESTATE NOTICE", copy: "ESTATE ADVERTISING — Reach up to 4 Peers awaiting their 4 PM Darjeeling." },
+        { tag: "STAFF WANTED", copy: "UNDER-BUTLER REQUIRED — Must know Cornish vs. Devonshire scone law." },
+        { tag: "COACH HOUSE", copy: "FOR SALE: Surplus silver salver. Barely tarnished. Enquire at the East Wing." }
+      ],
+      horoscopes: [
+        { sign: "Gemini", text: "Your afternoon Darjeeling will steep to perfection, though cucumber crusts will be cut 1mm unevenly." },
+        { sign: "Leo", text: "A visiting Countess will compliment your bone china while secretly judging your clotted cream spoon." }
+      ]
+    };
+
+    const STORAGE_KEY_USUAL = "properBrew_myUsual_v4";
+    const STORAGE_KEY_LOG = "properBrew_dailyLog_v4";
+    const STORAGE_KEY_BOILS = "properBrew_kettleBoils_v4";
+
+    const state = {
+      activeTab: "tabBrew",
+      highSociety: false,
+      crestTapCount: 0,
+      sconeAllegiance: null,
+      newsOffset: 0,
+      regionId: "wiltshire",
+      mode: "standard",
+      brandId: "yorkshire",
+      vesselId: "builders_mug",
+      teapotMode: false,
+      potId: "pot_2",
+      mashed: false,
+      milkId: "semi",
+      milkFirst: false,
+      totalSec: 220,
+      remainingSec: 220,
+      isRunning: false,
+      isFinished: false,
+      halfwayAnnounced: false,
+      thirtySecAnnounced: false,
+      timerHandle: null,
+      triviaDeck: [],
+      triviaIndex: 0,
+      biscuitId: "digestive",
+      dunkHandle: null,
+      boilsSinceDescale: 14,
+      rescueEnabled: true,
+      insulatedMug: false,
+      audioClink: true,
+      rescueTimerHandle: null,
+      lastDrawerTrigger: null,
+      gridMix: [
+        { fuel: "gas", perc: 44 },
+        { fuel: "wind", perc: 31 },
+        { fuel: "nuclear", perc: 14 },
+        { fuel: "imports", perc: 7 },
+        { fuel: "biomass", perc: 4 }
+      ],
+      gridCarbon: 185,
+      gridLive: false,
+      dailyLog: { cups: 0, caf: 0, kcal: 0, milkMl: 0 }
+    };
+
+    function announceSR(message, priority = "polite") {
+      const target = document.getElementById(priority === "assertive" ? "srAssertiveLive" : "srPoliteLive");
+      if (!target) return;
+      target.textContent = "";
+      setTimeout(() => { target.textContent = message; }, 40);
+    }
+
+    function playPorcelainClink(count = 2) {
+      if (!state.audioClink) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        for (let i = 0; i < count; i++) {
+          const t0 = ctx.currentTime + i * 0.22;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(2450 + i * 320, t0);
+          osc.frequency.exponentialRampToValueAtTime(1820, t0 + 0.16);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.linearRampToValueAtTime(0.18, t0 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + 0.19);
+        }
+      } catch (e) {}
+    }
+
+    function lerpHexColor(hexA, hexB, t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      const a = parseInt(hexA.slice(1), 16);
+      const b = parseInt(hexB.slice(1), 16);
+      const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * clamped);
+      const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * clamped);
+      const bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * clamped);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1).toUpperCase()}`;
+    }
+
+    function getSteepShade(linearProgress) {
+      const p = Math.max(0, Math.min(1, linearProgress));
+      const eased = 1 - Math.pow(1 - p, 2);
+      const stops = [
+        { at: 0.00, hex: "#F5E6B8", name: "Pale Straw" },
+        { at: 0.30, hex: "#DF9B42", name: "Golden Amber" },
+        { at: 0.65, hex: "#B85A1E", name: "Warm Copper" },
+        { at: 1.00, hex: "#6B280D", name: "Builder's Mahogany" }
+      ];
+      for (let i = 0; i < stops.length - 1; i++) {
+        const s0 = stops[i], s1 = stops[i + 1];
+        if (eased >= s0.at && eased <= s1.at) {
+          const localT = (eased - s0.at) / (s1.at - s0.at);
+          return { hex: lerpHexColor(s0.hex, s1.hex, localT), name: localT < 0.55 ? s0.name : s1.name, pct: Math.round(p * 100) };
+        }
+      }
+      return { hex: "#6B280D", name: "Builder's Mahogany", pct: 100 };
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        const active = p.id === tabId;
+        p.classList.toggle("active", active);
+        p.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      const labels = {
+        tabNews: "News tab: The Weekly Steep single-sheet café leaflet",
+        tabDunk: "Dunk tab: Brew modes, biscuit timer, macro log, and grid telemetry",
+        tabBrew: "Brew cockpit tab",
+        tabCupboard: "Cupboard tab: My Usual, UK region, and Hobnob fund",
+        tabKettle: "Kettle tab: Limescale descaler and Rescue Me push notifications"
+      };
+      announceSR(labels[tabId] || "Tab switched");
+    }
+
+    function openDrawer(drawerId, triggerEl) {
+      state.lastDrawerTrigger = triggerEl || document.activeElement;
+      const backdrop = document.getElementById(drawerId);
+      backdrop.classList.remove("hidden");
+      const firstBtn = backdrop.querySelector("button");
+      if (firstBtn) firstBtn.focus();
+    }
+
+    function closeDrawer(drawerId) {
+      document.getElementById(drawerId).classList.add("hidden");
+      if (state.lastDrawerTrigger && typeof state.lastDrawerTrigger.focus === "function") {
+        state.lastDrawerTrigger.focus();
+      }
+    }
+
+    function handleRoyalCrestTap() {
+      if (state.highSociety) {
+        showToast("You are already presiding over the Royal Garden Party.", true);
+        return;
+      }
+      state.crestTapCount += 1;
+      playPorcelainClink(1);
+      const left = 5 - state.crestTapCount;
+      if (left > 0) {
+        showToast(`Porcelain Clink (${state.crestTapCount} of 5)`, true);
+      } else {
+        state.crestTapCount = 0;
+        closeDrawer("vesselDrawerBackdrop");
+        activateHighSocietyMode();
+      }
+    }
+
+    function activateHighSocietyMode() {
+      state.highSociety = true;
+      state.sconeAllegiance = null;
+      document.body.classList.add("high-society");
+      document.body.style.setProperty("background-color", "#114B32", "important");
+      document.documentElement.style.setProperty("background-color", "#114B32", "important");
+      const themeMeta = document.getElementById("themeColorMeta");
+      if (themeMeta) themeMeta.setAttribute("content", "#114B32");
+      document.getElementById("highSocietyRibbon").classList.remove("hidden");
+      document.getElementById("topAppTitle").textContent = "Royal Garden Party™";
+      document.getElementById("topAppSub").textContent = "Bone China & Lawn Telemetry";
+      document.getElementById("topBrandIcon").textContent = "🎩";
+      document.getElementById("navLblNews").textContent = "Gazette";
+      document.getElementById("triviaHeaderTitle").textContent = "Marquee Etiquette & Tea Lore";
+      document.getElementById("gridCardTitle").textContent = "4. Estate & Scullery Telemetry";
+      document.getElementById("gridCardSub").textContent = "Live status from below stairs and the croquet lawn.";
+      document.getElementById("nesoTelemetryBox").classList.add("hidden");
+      document.getElementById("estateTelemetryBox").classList.remove("hidden");
+      document.getElementById("dunkCardTitle").textContent = "2. Patisserie & Scone Protocol";
+      document.getElementById("dunkCardSub").textContent = "Strict afternoon tea etiquette for delicate bone china.";
+      document.getElementById("patisserieWarning").classList.remove("hidden");
+      document.getElementById("dunkTimerControls").classList.add("hidden");
+      document.getElementById("dunkStatusBadge").textContent = "NO DUNKING";
+      document.getElementById("dunkStatusBadge").className = "badge badge-red";
+
+      shuffleTriviaDeck(null);
+      showCurrentTrivia();
+      renderBiscuits();
+      renderTeaNews();
+      recalculateBrew();
+      document.getElementById("sconeModal").classList.remove("hidden");
+      document.getElementById("cornishJamBtn").focus();
+      announceSR("High Society Mode unlocked. Choose Jam First or Cream First.", "assertive");
+    }
+
+    function exitHighSocietyMode() {
+      state.highSociety = false;
+      document.body.classList.remove("high-society");
+      document.body.style.setProperty("background-color", "#EFE2D2", "important");
+      document.documentElement.style.setProperty("background-color", "#EFE2D2", "important");
+      const themeMeta = document.getElementById("themeColorMeta");
+      if (themeMeta) themeMeta.setAttribute("content", "#7C2D12");
+      document.getElementById("highSocietyRibbon").classList.add("hidden");
+      document.getElementById("topAppTitle").textContent = "Proper Brew™";
+      document.getElementById("topAppSub").textContent = "British Tea Cockpit";
+      document.getElementById("topBrandIcon").textContent = "🫖";
+      document.getElementById("navLblNews").textContent = "News";
+      document.getElementById("triviaHeaderTitle").textContent = "Kettle-Side Public Service Broadcast";
+      document.getElementById("gridCardTitle").textContent = "4. National Grid Kettle Telemetry";
+      document.getElementById("gridCardSub").textContent = "Live NESO regional generation mix powering your kettle right now.";
+      document.getElementById("nesoTelemetryBox").classList.remove("hidden");
+      document.getElementById("estateTelemetryBox").classList.add("hidden");
+      document.getElementById("dunkCardTitle").textContent = "2. Biscuit Dunk Integrity Timer";
+      document.getElementById("dunkCardSub").textContent = "Prevents catastrophic biscuit collapse at the bottom of your mug.";
+      document.getElementById("patisserieWarning").classList.add("hidden");
+      document.getElementById("dunkTimerControls").classList.remove("hidden");
+
+      shuffleTriviaDeck(null);
+      showCurrentTrivia();
+      renderBiscuits();
+      renderTeaNews();
+      updateBiscuitReadout();
+      recalculateBrew();
+      showToast("Returned to everyday Builder's Brew mode.", true);
+    }
+
+    function getInverseRegionDispatch(regionId) {
+      if (regionId === "n_scotland" || regionId === "s_scotland") return INVERSE_GEO_DISPATCHES.cornwall_devon;
+      if (regionId === "southwest") return INVERSE_GEO_DISPATCHES.ulster_highlands;
+      if (regionId === "london" || regionId === "southeast" || regionId === "e_anglia") return INVERSE_GEO_DISPATCHES.yorkshire_ne;
+      return INVERSE_GEO_DISPATCHES.anglia_kent;
+    }
+
+    function renderTeaNews() {
+      const region = REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      const mastheadTitle = document.getElementById("newsMastheadTitle");
+      const mastheadSub = document.getElementById("newsMastheadSub");
+      const softHeader = document.getElementById("softNewsHeader");
+      const nowhereHeader = document.getElementById("nowhereHeader");
+      const nowhereTargetTag = document.getElementById("nowhereTargetTag");
+      const nowhereSubnote = document.getElementById("nowhereSubnote");
+      const classifiedsHeader = document.getElementById("classifiedsHeader");
+      const horoscopeHeader = document.getElementById("horoscopeHeader");
+
+      if (state.highSociety) {
+        mastheadTitle.textContent = "THE TATLER SCULLERY SHEET";
+        mastheadSub.textContent = "Single-Sheet Marquee Edition · Complimentary With Darjeeling";
+        softHeader.textContent = "Court & Lawn Dispatches";
+        nowhereHeader.textContent = "Dispatches from the Lesser Shires";
+        nowhereTargetTag.textContent = "Below Stairs";
+        nowhereSubnote.textContent = `Because you reside in ${region.name}, we exclusively report trivialities from distant counties:`;
+        classifiedsHeader.textContent = "Estate & Orangery Classifieds";
+        horoscopeHeader.textContent = "Bone China Leaf Readings";
+
+        document.getElementById("softNewsList").innerHTML = HIGH_SOCIETY_GAZETTE.soft.map(s =>
+          `<article class="soft-story"><h3 class="soft-headline font-serif">${s.head}</h3><p class="soft-body">${s.body}</p></article>`
+        ).join("");
+        document.getElementById("nowhereEventsList").innerHTML = HIGH_SOCIETY_GAZETTE.nowhere.items.map(s =>
+          `<article class="soft-story"><h3 class="soft-headline font-serif">${s.head}</h3><p class="soft-body">${s.body}</p></article>`
+        ).join("");
+        document.getElementById("classifiedsGrid").innerHTML = HIGH_SOCIETY_GAZETTE.classifieds.map(c =>
+          `<div class="classified-box"><span class="classified-tag">${c.tag}</span><span class="classified-copy">${c.copy}</span></div>`
+        ).join("");
+        document.getElementById("horoscopeList").innerHTML = HIGH_SOCIETY_GAZETTE.horoscopes.map(h =>
+          `<div class="horoscope-row"><strong>${h.sign}:</strong> ${h.text}</div>`
+        ).join("");
+        return;
+      }
+
+      mastheadTitle.textContent = "THE WEEKLY STEEP";
+      mastheadSub.textContent = `Single-Sheet Café Edition · Issue #${412 + state.newsOffset} · Free While Kettle Boils`;
+      softHeader.textContent = "Aggressively Soft News";
+      nowhereHeader.textContent = "What's Happening (Nowhere Near You)";
+      classifiedsHeader.textContent = "Café Table Classifieds";
+      horoscopeHeader.textContent = "Tea-Leaf Horoscopes";
+
+      const softPick = [0, 1, 2].map(i => SOFT_NEWS_POOL[(state.newsOffset * 3 + i) % SOFT_NEWS_POOL.length]);
+      document.getElementById("softNewsList").innerHTML = softPick.map(s =>
+        `<article class="soft-story"><h3 class="soft-headline">${s.head}</h3><p class="soft-body">${s.body}</p></article>`
+      ).join("");
+
+      const remote = getInverseRegionDispatch(state.regionId);
+      nowhereTargetTag.textContent = remote.targetLabel;
+      nowhereSubnote.textContent = `Because your water region is ${region.name}, here is community news from ${remote.targetLabel} that cannot affect you:`;
+      document.getElementById("nowhereEventsList").innerHTML = remote.items.map(s =>
+        `<article class="soft-story"><h3 class="soft-headline">${s.head}</h3><p class="soft-body">${s.body}</p></article>`
+      ).join("");
+
+      const classPick = [0, 1, 2, 3].map(i => CLASSIFIEDS_POOL[(state.newsOffset * 2 + i) % CLASSIFIEDS_POOL.length]);
+      document.getElementById("classifiedsGrid").innerHTML = classPick.map(c =>
+        `<div class="classified-box"><span class="classified-tag">${c.tag}</span><span class="classified-copy">${c.copy}</span></div>`
+      ).join("");
+
+      const horoPick = [0, 1].map(i => HOROSCOPES_POOL[(state.newsOffset * 2 + i) % HOROSCOPES_POOL.length]);
+      document.getElementById("horoscopeList").innerHTML = horoPick.map(h =>
+        `<div class="horoscope-row"><strong>${h.sign}:</strong> ${h.text}</div>`
+      ).join("");
+    }
+
+    function getAllBrands() { return [...CLASSIC_BRANDS, ...SUPERMARKET_BRANDS]; }
+
+    function renderRegions() {
+      const sel = document.getElementById("regionSelect");
+      sel.innerHTML = REGIONS.map(r => `<option value="${r.id}">${r.name} (${r.hardness})</option>`).join("");
+      sel.value = state.regionId;
+    }
+
+    function renderModes() {
+      const grid = document.getElementById("modeGrid");
+      grid.innerHTML = SITUATIONAL_MODES.map(m => {
+        const active = state.mode === m.id;
+        return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-mode="${m.id}">
+          <span class="tile-title">${m.title}</span><span class="tile-desc">${m.desc}</span></button>`;
+      }).join("");
+      grid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          renderModes();
+          recalculateBrew();
+          const chosen = SITUATIONAL_MODES.find(x => x.id === state.mode);
+          showToast(`Mode set: ${chosen.title}`, true);
+        });
+      });
+    }
+
+    function renderBrands() {
+      const fillGroup = (elId, list) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = list.map(b => {
+          const active = state.brandId === b.id;
+          return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-brand="${b.id}">
+            <div class="tile-head"><span class="tile-title">${b.name}</span><span class="tile-chip">${b.tag}</span></div>
+            <span class="tile-desc">${b.desc}</span></button>`;
+        }).join("");
+        el.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.brandId = btn.dataset.brand;
+            renderBrands();
+            recalculateBrew();
+            closeDrawer("brandDrawerBackdrop");
+            const chosen = getAllBrands().find(x => x.id === state.brandId);
+            announceSR(`Selected ${chosen.name}`);
+          });
+        });
+      };
+      fillGroup("classicBrandGrid", CLASSIC_BRANDS);
+      fillGroup("supermarketBrandGrid", SUPERMARKET_BRANDS);
+    }
+
+    function renderVessels() {
+      const mugGrid = document.getElementById("mugGrid");
+      mugGrid.innerHTML = MUG_VESSELS.map(v => {
+        const active = !state.teapotMode && state.vesselId === v.id;
+        return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-mug="${v.id}">
+          <div class="tile-head"><span class="tile-title">${v.name}</span><span class="tile-chip font-mono">${v.ml}ml</span></div>
+          <span class="tile-desc">${v.desc}</span></button>`;
+      }).join("");
+      mugGrid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.teapotMode = false;
+          document.getElementById("teapotToggle").checked = false;
+          state.vesselId = btn.dataset.mug;
+          const vObj = MUG_VESSELS.find(x => x.id === state.vesselId);
+          setInsulatedMugState(Boolean(vObj && vObj.insulated), true);
+          renderVessels();
+          recalculateBrew();
+          closeDrawer("vesselDrawerBackdrop");
+          announceSR(`Selected ${vObj.name}`);
+        });
+      });
+
+      const potGrid = document.getElementById("potGrid");
+      potGrid.innerHTML = POT_VESSELS.map(p => {
+        const active = state.teapotMode && state.potId === p.id;
+        return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-pot="${p.id}">
+          <div class="tile-head"><span class="tile-title">${p.name}</span><span class="tile-chip font-mono">${p.ml}ml</span></div>
+          <span class="tile-desc">${p.desc}</span></button>`;
+      }).join("");
+      potGrid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.teapotMode = true;
+          document.getElementById("teapotToggle").checked = true;
+          state.potId = btn.dataset.pot;
+          setInsulatedMugState(false, true);
+          renderVessels();
+          recalculateBrew();
+          closeDrawer("vesselDrawerBackdrop");
+          const pObj = POT_VESSELS.find(x => x.id === state.potId);
+          announceSR(`Selected ${pObj.name}`);
+        });
+      });
+    }
+
+    function renderMilks() {
+      const grid = document.getElementById("milkGrid");
+      grid.innerHTML = MILKS.map(m => {
+        const active = state.milkId === m.id;
+        return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-milk="${m.id}">
+          <div class="tile-head"><span class="tile-title">${m.name}</span><span class="tile-chip font-mono">${m.ml}ml</span></div>
+          <span class="tile-desc">${m.desc}</span></button>`;
+      }).join("");
+      grid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.milkId = btn.dataset.milk;
+          renderMilks();
+          recalculateBrew();
+          closeDrawer("milkDrawerBackdrop");
+          const mObj = MILKS.find(x => x.id === state.milkId);
+          announceSR(`Selected ${mObj.name}`);
+        });
+      });
+    }
+
+    function renderBiscuits() {
+      const grid = document.getElementById("biscuitGrid");
+      if (state.highSociety) {
+        grid.innerHTML = PATISSERIE_ITEMS.map(p =>
+          `<div class="tile-btn active" style="cursor:default;"><div class="tile-head"><span class="tile-title">${p.name}</span><span class="tile-chip">0.0s Dunk</span></div><span class="tile-desc">${p.desc}</span></div>`
+        ).join("");
+        return;
+      }
+      grid.innerHTML = BISCUITS.map(b => {
+        const active = state.biscuitId === b.id;
+        return `<button type="button" class="tile-btn ${active ? "active" : ""}" aria-pressed="${active}" data-biscuit="${b.id}">
+          <div class="tile-head"><span class="tile-title">${b.name}</span><span class="tile-chip font-mono">${b.sec.toFixed(1)}s</span></div>
+          <span class="tile-desc">${b.desc}</span></button>`;
+      }).join("");
+      grid.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.biscuitId = btn.dataset.biscuit;
+          renderBiscuits();
+          updateBiscuitReadout();
+          const bObj = BISCUITS.find(x => x.id === state.biscuitId);
+          announceSR(`Selected ${bObj.name}, ${bObj.sec} second dunk limit`);
+        });
+      });
+    }
+
+    function renderHobnobTiers() {
+      const container = document.getElementById("hobnobTiersList");
+      container.innerHTML = HOBNOB_TIERS.map(t =>
+        `<button type="button" class="tier-card" data-tier="${t.name}" data-price="${t.price}">
+          <div><div style="font-size:0.79rem; font-weight:800;">${t.name}</div><div style="font-size:0.68rem; color:var(--text-muted);">${t.desc}</div></div>
+          <span class="badge badge-amber font-mono" style="font-size:0.76rem; flex-shrink:0;">${t.price}</span></button>`
+      ).join("");
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showToast(`Pledged ${btn.dataset.price} (${btn.dataset.tier}) — 0 features unlocked!`, true);
+        });
+      });
+    }
+
+    function shuffleTriviaDeck(avoidLast) {
+      const source = state.highSociety ? HIGH_SOCIETY_TRIVIA : STANDARD_TRIVIA;
+      const deck = [...source];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      if (avoidLast && deck[0] === avoidLast && deck.length > 1) [deck[0], deck[1]] = [deck[1], deck[0]];
+      if (!state.highSociety && !avoidLast) {
+        PRIORITY_FACTS.forEach((fact, idx) => {
+          const foundAt = deck.indexOf(fact);
+          const slot = idx === 0 ? 0 : 2;
+          if (foundAt > -1 && foundAt !== slot) [deck[slot], deck[foundAt]] = [deck[foundAt], deck[slot]];
+        });
+      }
+      state.triviaDeck = deck;
+      state.triviaIndex = 0;
+    }
+
+    function showCurrentTrivia(announce = false) {
+      if (!state.triviaDeck.length) shuffleTriviaDeck(null);
+      const fact = state.triviaDeck[state.triviaIndex];
+      document.getElementById("triviaText").textContent = fact;
+      if (announce) announceSR(`Broadcast fact: ${fact}`);
+    }
+
+    function advanceTrivia() {
+      if (state.triviaIndex + 1 >= state.triviaDeck.length) {
+        shuffleTriviaDeck(state.triviaDeck[state.triviaIndex]);
+      } else {
+        state.triviaIndex += 1;
+      }
+      showCurrentTrivia(true);
+    }
+
+    function loadKettleBoils() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BOILS);
+        if (raw !== null && !isNaN(Number(raw))) state.boilsSinceDescale = Math.max(0, Number(raw));
+      } catch (e) {}
+      renderKettleScale();
+    }
+
+    function saveKettleBoils() {
+      try { localStorage.setItem(STORAGE_KEY_BOILS, String(state.boilsSinceDescale)); } catch (e) {}
+    }
+
+    function renderKettleScale() {
+      const region = REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      const threshold = region.descaleBoils || 60;
+      const pct = Math.min(100, Math.round((state.boilsSinceDescale / threshold) * 100));
+
+      document.getElementById("scaleBoilCountLabel").textContent = `${state.boilsSinceDescale} / ${threshold} boils since descale`;
+      document.getElementById("scalePctLabel").textContent = `${pct}%`;
+
+      const fill = document.getElementById("scaleMeterFill");
+      const bar = document.getElementById("scaleProgressBar");
+      const badge = document.getElementById("scaleStatusBadge");
+      const advice = document.getElementById("scaleAdviceBox");
+
+      fill.style.width = `${pct}%`;
+      bar.setAttribute("aria-valuenow", String(pct));
+
+      if (pct < 50) {
+        fill.style.backgroundColor = "#15803D";
+        badge.textContent = "Element Clean";
+        badge.className = "badge badge-green";
+        advice.className = "alert-box alert-green";
+        advice.innerHTML = `<strong>${region.name} (${region.hardness}):</strong> Kettle heating element is in good shape. Estimated ${threshold - state.boilsSinceDescale} boils until next descale.`;
+      } else if (pct < 85) {
+        fill.style.backgroundColor = "#D97706";
+        badge.textContent = "Scale Forming";
+        badge.className = "badge badge-amber";
+        advice.className = "alert-box alert-amber";
+        advice.innerHTML = `<strong>${region.name} (${region.hardness}):</strong> Mineral crust building on the element. Grab citric acid or white vinegar soon.`;
+      } else {
+        fill.style.backgroundColor = "#DC2626";
+        badge.textContent = "DESCALE NOW";
+        badge.className = "badge badge-red";
+        advice.className = "alert-box alert-red";
+        advice.innerHTML = `<strong>Critical Limescale (${region.name}):</strong> Your kettle is basically boiling gravel. Descale before your heating element fossilises.`;
+      }
+    }
+
+    function setInsulatedMugState(isInsulated, syncVessel = false) {
+      state.insulatedMug = isInsulated;
+      document.getElementById("insulatedMugToggle").checked = isInsulated;
+      if (syncVessel && isInsulated && !state.teapotMode) state.vesselId = "travel_flask";
+      else if (syncVessel && !isInsulated && state.vesselId === "travel_flask") state.vesselId = "builders_mug";
+      updateRescueUI();
+    }
+
+    function updateRescueUI() {
+      const delayMin = state.insulatedMug ? 25 : 6;
+      const badge = document.getElementById("rescueStatusBadge");
+      const insBadge = document.getElementById("insulationModeBadge");
+      const permBadge = document.getElementById("notifPermBadge");
+
+      badge.textContent = state.rescueEnabled ? `Armed (+${delayMin}m)` : "Disabled";
+      badge.className = state.rescueEnabled ? "badge badge-amber" : "badge badge-stone";
+      insBadge.textContent = state.insulatedMug ? "Insulated (+25m)" : "Standard (+6m)";
+      insBadge.className = state.insulatedMug ? "badge badge-sky" : "badge badge-stone";
+      permBadge.textContent = ("Notification" in window && Notification.permission === "granted") ? "Push Allowed" : "In-App + Push";
+    }
+
+    function scheduleRescuePush() {
+      if (state.rescueTimerHandle) clearTimeout(state.rescueTimerHandle);
+      const banner = document.getElementById("rescueCountdownBanner");
+      if (!state.rescueEnabled) { banner.classList.add("hidden"); return; }
+
+      const delayMin = state.insulatedMug ? 25 : 6;
+      banner.classList.remove("hidden");
+      banner.innerHTML = `<strong>Rescue Me Push Scheduled:</strong> Will alert you in <strong>${delayMin} minutes</strong> (${state.insulatedMug ? "insulated travel mug" : "mug"}) before your brew goes lukewarm.`;
+      state.rescueTimerHandle = setTimeout(() => fireRescueNotification(false), delayMin * 60 * 1000);
+    }
+
+    function fireRescueNotification(isTest = false) {
+      const body = state.insulatedMug
+        ? "Even your insulated travel mug is cooling down now. Drink your brew before it hits lukewarm tragedy!"
+        : "Your cuppa has entered the lukewarm danger zone. Drink it now before you end up microwaving it!";
+      playPorcelainClink(3);
+      showToast(isTest ? `Test Push: ${body}` : body, true);
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("Proper Brew™ — Cold Tea Emergency", { body }); } catch (e) {}
+      }
+    }
+
+    async function requestPushPermission() {
+      if (!("Notification" in window)) {
+        showToast("Browser push API unavailable — using in-app audio & banner rescue alerts.", true);
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateRescueUI();
+        showToast(perm === "granted" ? "Push notifications enabled for Rescue Me cold-tea alerts!" : "Notifications blocked — in-app Rescue alerts will still fire.", true);
+      } catch (e) { updateRescueUI(); }
+    }
+
+    async function fetchRegionalGrid() {
+      const region = REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      document.getElementById("regionNesoBadge").textContent = region.gridId ? `NESO Zone ${region.gridId}` : "SONI Grid";
+      if (!region.gridId) {
+        state.gridMix = [{ fuel: "wind", perc: 48 }, { fuel: "gas", perc: 42 }, { fuel: "imports", perc: 10 }];
+        state.gridCarbon = 195;
+        state.gridLive = false;
+        renderGridTelemetry();
+        return;
+      }
+      document.getElementById("gridHeadline").textContent = `Fetching live NESO mix (${region.short})...`;
+      try {
+        const res = await fetch(`https://api.carbonintensity.org.uk/regional/regionid/${region.gridId}`, { headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error("NESO error");
+        const json = await res.json();
+        const entry = json && json.data && json.data[0] && json.data[0].data && json.data[0].data[0];
+        if (!entry || !Array.isArray(entry.generationmix)) throw new Error("Schema mismatch");
+        state.gridMix = [...entry.generationmix].filter(x => x.perc > 0.3).sort((a, b) => b.perc - a.perc);
+        state.gridCarbon = (entry.intensity && entry.intensity.forecast) ? entry.intensity.forecast : 180;
+        state.gridLive = true;
+      } catch (e) {
+        const highWind = region.gridId <= 3;
+        state.gridMix = highWind
+          ? [{ fuel: "wind", perc: 66 }, { fuel: "hydro", perc: 18 }, { fuel: "nuclear", perc: 12 }, { fuel: "gas", perc: 4 }]
+          : [{ fuel: "gas", perc: 43 }, { fuel: "wind", perc: 31 }, { fuel: "nuclear", perc: 14 }, { fuel: "imports", perc: 8 }, { fuel: "biomass", perc: 4 }];
+        state.gridCarbon = highWind ? 46 : 188;
+        state.gridLive = false;
+      }
+      renderGridTelemetry();
+    }
+
+    function renderGridTelemetry() {
+      const region = REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      const topMix = state.gridMix.slice(0, 3).map(f => `${Math.round(f.perc)}% ${(FUEL_META[f.fuel] ? FUEL_META[f.fuel].label : f.fuel)}`).join(", ");
+      document.getElementById("gridHeadline").textContent = `${state.gridLive ? "LIVE" : "REGIONAL"} (${region.short}): ${topMix}`;
+      document.getElementById("gridCarbonBadge").textContent = `${state.gridCarbon} gCO₂/kWh`;
+      document.getElementById("gridFuelBar").innerHTML = state.gridMix.map(f =>
+        `<div style="width:${f.perc}%; background:${FUEL_META[f.fuel] ? FUEL_META[f.fuel].color : "#78716C"}; height:100%;"></div>`
+      ).join("");
+      document.getElementById("gridFuelChips").innerHTML = state.gridMix.slice(0, 5).map(f => {
+        const meta = FUEL_META[f.fuel] || { label: f.fuel, color: "#78716C" };
+        return `<span class="fuel-chip"><span class="dot" style="background:${meta.color};" aria-hidden="true"></span>${meta.label} ${Math.round(f.perc)}%</span>`;
+      }).join("");
+      document.getElementById("reserveStatusAlert").innerHTML = `<strong>${region.reserve}:</strong> Standing by for ${region.name} half-time kettle surges.`;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.round(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function formatSpokenTime(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60), rem = s % 60;
+      if (m > 0 && rem > 0) return `${m} minute${m === 1 ? "" : "s"} and ${rem} second${rem === 1 ? "" : "s"}`;
+      if (m > 0) return `${m} minute${m === 1 ? "" : "s"}`;
+      return `${rem} second${rem === 1 ? "" : "s"}`;
+    }
+
+    function recalculateBrew() {
+      const region = REGIONS.find(r => r.id === state.regionId) || REGIONS[0];
+      const mode = SITUATIONAL_MODES.find(m => m.id === state.mode) || SITUATIONAL_MODES[0];
+      const brand = getAllBrands().find(b => b.id === state.brandId) || CLASSIC_BRANDS[0];
+      const vessel = state.teapotMode
+        ? (POT_VESSELS.find(p => p.id === state.potId) || POT_VESSELS[0])
+        : (MUG_VESSELS.find(v => v.id === state.vesselId) || MUG_VESSELS[2]);
+      const milk = MILKS.find(m => m.id === state.milkId) || MILKS[0];
+
+      document.getElementById("topRegionBtn").textContent = `📍 ${region.short}`;
+      document.getElementById("topModeBtn").textContent = mode.short;
+      document.getElementById("modePanelBadge").textContent = mode.short;
+
+      const vesselDisplay = state.highSociety ? "Bone China Cup" : vessel.short;
+      document.getElementById("pillBrandVal").textContent = brand.name;
+      document.getElementById("pillVesselVal").textContent = vesselDisplay;
+      document.getElementById("pillMilkVal").textContent = milk.name;
+
+      const adjStr = `${region.timeAdj >= 0 ? "+" : ""}${region.timeAdj}s`;
+      document.getElementById("steepAdjBadge").textContent = state.highSociety ? `Royal Warrant · ${adjStr}` : `${region.short} ${adjStr}`;
+
+      document.getElementById("sportsDirectWarning").classList.toggle("hidden", state.teapotMode || vessel.id !== "sports_direct");
+      document.getElementById("travelMugNote").classList.toggle("hidden", state.teapotMode || !state.insulatedMug);
+      document.getElementById("potOptionsSection").classList.toggle("hidden", !state.teapotMode);
+      document.getElementById("potBagRuleBadge").textContent = state.teapotMode ? "Teapot Mode" : "Mug Mode";
+      if (state.teapotMode) {
+        document.getElementById("potRuleNote").innerHTML = `<strong>One for the Pot:</strong> ${vessel.name} (${vessel.ml}ml) requires <strong>${vessel.cups + 1} tea bags</strong>.`;
+      }
+      document.getElementById("mashStatusBadge").textContent = state.mashed ? "Mashed (-20s)" : "Unmashed";
+
+      const bagTile = document.getElementById("bagFirstTile");
+      const milkTile = document.getElementById("milkFirstTile");
+      bagTile.classList.toggle("active", !state.milkFirst);
+      bagTile.setAttribute("aria-pressed", String(!state.milkFirst));
+      milkTile.classList.toggle("active", state.milkFirst);
+      milkTile.setAttribute("aria-pressed", String(state.milkFirst));
+
+      const isFlask = !state.highSociety && !state.teapotMode && state.insulatedMug;
+      document.getElementById("svgChinaGroup").classList.toggle("hidden", !state.highSociety);
+      document.getElementById("svgFlaskGroup").classList.toggle("hidden", !isFlask);
+      document.getElementById("svgMugGroup").classList.toggle("hidden", state.highSociety || state.teapotMode || isFlask);
+      document.getElementById("svgPotGroup").classList.toggle("hidden", state.highSociety || !state.teapotMode);
+
+      const hBadge = document.getElementById("regionHardnessBadge");
+      hBadge.textContent = region.hardness;
+      hBadge.className = `badge ${region.badgeCls}`;
+      const sBadge = document.getElementById("regionScumBadge");
+      sBadge.textContent = region.scum;
+      sBadge.className = `badge ${region.scumCls}`;
+      document.getElementById("regionTimeBadge").textContent = `${adjStr} steep`;
+      document.getElementById("regionWaterNote").textContent = region.note;
+
+      let rawSec = (brand.baseSec + region.timeAdj + vessel.adjSec) * mode.mult + mode.addSec;
+      if (state.mashed) rawSec -= 20;
+      if (state.milkFirst) rawSec += 35;
+      const finalSec = Math.max(20, Math.round(rawSec));
+
+      state.totalSec = finalSec;
+      if (!state.isRunning && !state.isFinished) state.remainingSec = finalSec;
+
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = formatMMSS(state.remainingSec);
+      timerEl.setAttribute("aria-label", `Steep timer: ${formatSpokenTime(state.remainingSec)}`);
+
+      const line2 = state.highSociety
+        ? `${milk.name} · ${state.sconeAllegiance ? state.sconeAllegiance : "Scone Protocol Ready"}`
+        : `${milk.name} · ${state.milkFirst ? "Milk First (+35s)" : "Bag First"}`;
+      document.getElementById("timerMetaText").innerHTML = `${brand.name} · ${vesselDisplay}<br/>${line2}`;
+
+      updateVisualMug();
+      renderKettleScale();
+    }
+
+    function updateVisualMug() {
+      const milk = MILKS.find(m => m.id === state.milkId) || MILKS[0];
+      const targets = ["mugLiquid", "potLiquid", "chinaLiquid", "flaskLiquid"].map(id => document.getElementById(id));
+      const shadeBadge = document.getElementById("shadeReadout");
+
+      if (state.isFinished) {
+        targets.forEach(el => el && el.setAttribute("fill", milk.hex));
+        shadeBadge.textContent = `Done · ${milk.name}`;
+        return;
+      }
+
+      const elapsed = Math.max(0, state.totalSec - state.remainingSec);
+      const progress = state.totalSec > 0 ? Math.min(1, elapsed / state.totalSec) : 0;
+      const shade = getSteepShade(progress);
+      targets.forEach(el => el && el.setAttribute("fill", shade.hex));
+      shadeBadge.textContent = `${shade.name} · ${shade.pct}%`;
+    }
+
+    function setSteamActive(active) {
+      ["steam1", "steam2", "steam3"].forEach(id => document.getElementById(id).classList.toggle("steam-paused", !active));
+    }
+
+    function toggleBrewTimer() {
+      if (state.highSociety && !state.sconeAllegiance) {
+        document.getElementById("sconeModal").classList.remove("hidden");
+        document.getElementById("cornishJamBtn").focus();
+        announceSR("Scone Protocol Interrogation required before steeping.", "assertive");
+        return;
+      }
+
+      if (state.isRunning) {
+        state.isRunning = false;
+        clearInterval(state.timerHandle);
+        setSteamActive(false);
+        document.getElementById("startPauseBtn").textContent = "Resume Steep";
+        document.getElementById("timerStatusBadge").textContent = "Paused";
+        announceSR(`Steep paused with ${formatSpokenTime(state.remainingSec)} remaining.`);
+        return;
+      }
+
+      if (state.isFinished) resetBrewTimer(true);
+
+      state.isRunning = true;
+      state.halfwayAnnounced = false;
+      state.thirtySecAnnounced = false;
+      setSteamActive(true);
+      document.getElementById("startPauseBtn").textContent = "Pause Steep";
+      document.getElementById("timerStatusBadge").textContent = "Steeping...";
+      document.getElementById("timerStatusBadge").className = "badge badge-green";
+
+      const brand = getAllBrands().find(b => b.id === state.brandId) || CLASSIC_BRANDS[0];
+      announceSR(`Steep started for ${brand.name}: ${formatSpokenTime(state.remainingSec)}.`);
+
+      state.timerHandle = setInterval(() => {
+        state.remainingSec -= 1;
+        const halfPoint = Math.floor(state.totalSec / 2);
+
+        if (!state.halfwayAnnounced && state.totalSec >= 60 && state.remainingSec === halfPoint) {
+          state.halfwayAnnounced = true;
+          announceSR(`Halfway through steep: ${formatSpokenTime(state.remainingSec)} remaining.`);
+        }
+        if (!state.thirtySecAnnounced && state.remainingSec === 30) {
+          state.thirtySecAnnounced = true;
+          announceSR("30 seconds remaining.");
+        }
+
+        if (state.remainingSec <= 0) {
+          completeBrew();
+        } else {
+          const timerEl = document.getElementById("timerDisplay");
+          timerEl.textContent = formatMMSS(state.remainingSec);
+          timerEl.setAttribute("aria-label", `Steep timer: ${formatSpokenTime(state.remainingSec)}`);
+          updateVisualMug();
+        }
+      }, 1000);
+    }
+
+    function completeBrew() {
+      clearInterval(state.timerHandle);
+      state.isRunning = false;
+      state.isFinished = true;
+      state.remainingSec = 0;
+      setSteamActive(false);
+
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = "00:00";
+      timerEl.setAttribute("aria-label", "Steep timer: 0 seconds. Brew complete.");
+
+      document.getElementById("startPauseBtn").textContent = "Brew Again";
+      document.getElementById("timerStatusBadge").textContent = "BAG OUT!";
+      document.getElementById("timerStatusBadge").className = "badge badge-red";
+      updateVisualMug();
+
+      state.boilsSinceDescale += 1;
+      saveKettleBoils();
+      renderKettleScale();
+      scheduleRescuePush();
+      playPorcelainClink(2);
+
+      const msg = state.highSociety
+        ? "Your infusion is ready. Pour gracefully through the silver strainer."
+        : "Steep complete! Remove tea bag and add milk.";
+      showToast(msg, true);
+    }
+
+    function resetBrewTimer(silent = false) {
+      clearInterval(state.timerHandle);
+      if (state.rescueTimerHandle) clearTimeout(state.rescueTimerHandle);
+      document.getElementById("rescueCountdownBanner").classList.add("hidden");
+      state.isRunning = false;
+      state.isFinished = false;
+      state.remainingSec = state.totalSec;
+      setSteamActive(false);
+
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = formatMMSS(state.remainingSec);
+      timerEl.setAttribute("aria-label", `Steep timer: ${formatSpokenTime(state.remainingSec)}`);
+
+      document.getElementById("startPauseBtn").textContent = "Start Steep";
+      document.getElementById("timerStatusBadge").textContent = "Ready to Steep";
+      document.getElementById("timerStatusBadge").className = "badge badge-amber";
+      updateVisualMug();
+      if (!silent) announceSR(`Timer reset to ${formatSpokenTime(state.remainingSec)}.`);
+    }
+
+    function saveMyUsual() {
+      const payload = {
+        regionId: state.regionId, brandId: state.brandId, vesselId: state.vesselId,
+        teapotMode: state.teapotMode, potId: state.potId, milkId: state.milkId, insulatedMug: state.insulatedMug
+      };
+      try { localStorage.setItem(STORAGE_KEY_USUAL, JSON.stringify(payload)); } catch (e) {}
+      updateUsualLabels();
+      showToast("Saved current configuration as My Usual!", true);
+    }
+
+    function loadMyUsual(silent) {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_USUAL);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+
+      if (saved) {
+        if (saved.regionId) state.regionId = saved.regionId;
+        if (saved.brandId) state.brandId = saved.brandId;
+        if (saved.vesselId) state.vesselId = saved.vesselId;
+        state.teapotMode = Boolean(saved.teapotMode);
+        if (saved.potId) state.potId = saved.potId;
+        if (saved.milkId) state.milkId = saved.milkId;
+        setInsulatedMugState(Boolean(saved.insulatedMug), false);
+      }
+
+      document.getElementById("teapotToggle").checked = state.teapotMode;
+      renderRegions();
+      renderBrands();
+      renderVessels();
+      renderMilks();
+      renderTeaNews();
+      recalculateBrew();
+      fetchRegionalGrid();
+      updateUsualLabels();
+      if (!silent) showToast("Loaded My Usual tea setup!", true);
+    }
+
+    function updateUsualLabels() {
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_USUAL);
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+
+      const b = getAllBrands().find(x => x.id === (saved ? saved.brandId : state.brandId)) || CLASSIC_BRANDS[0];
+      const v = (saved && saved.teapotMode)
+        ? (POT_VESSELS.find(x => x.id === saved.potId) || POT_VESSELS[0])
+        : (MUG_VESSELS.find(x => x.id === (saved ? saved.vesselId : state.vesselId)) || MUG_VESSELS[2]);
+      const m = MILKS.find(x => x.id === (saved ? saved.milkId : state.milkId)) || MILKS[0];
+      const r = REGIONS.find(x => x.id === (saved ? saved.regionId : state.regionId)) || REGIONS[0];
+
+      document.getElementById("usualStatusLabel").textContent = `Usual: ${b.name}`;
+      document.getElementById("savedUsualSummary").textContent = `${b.name} · ${v.name} · ${m.name} · ${r.name}`;
+    }
+
+    function loadDailyLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.cups === "number") state.dailyLog = parsed;
+        }
+      } catch (e) {}
+      renderDailyLog();
+    }
+
+    function renderDailyLog() {
+      document.getElementById("logCupsVal").textContent = `${state.dailyLog.cups} cup${state.dailyLog.cups === 1 ? "" : "s"}`;
+      document.getElementById("logCafVal").textContent = `${state.dailyLog.caf} mg`;
+      document.getElementById("logKcalVal").textContent = `${state.dailyLog.kcal} kcal`;
+      document.getElementById("logMilkVal").textContent = `${state.dailyLog.milkMl} ml`;
+    }
+
+    function logCurrentCup() {
+      const brand = getAllBrands().find(b => b.id === state.brandId) || CLASSIC_BRANDS[0];
+      const milk = MILKS.find(m => m.id === state.milkId) || MILKS[0];
+      const cafAdd = state.mode === "kids" ? Math.round(brand.caf * 0.35) : brand.caf;
+
+      state.dailyLog.cups += 1;
+      state.dailyLog.caf += cafAdd;
+      state.dailyLog.kcal += milk.kcal;
+      state.dailyLog.milkMl += milk.ml;
+
+      try { localStorage.setItem(STORAGE_KEY_LOG, JSON.stringify(state.dailyLog)); } catch (e) {}
+      renderDailyLog();
+      showToast(`Logged cup #${state.dailyLog.cups} (+${cafAdd}mg caffeine)`, true);
+    }
+
+    function updateBiscuitReadout() {
+      if (state.highSociety) return;
+      const b = BISCUITS.find(x => x.id === state.biscuitId) || BISCUITS[1];
+      document.getElementById("activeBiscuitLabel").textContent = `${b.name} (${b.sec.toFixed(1)}s limit)`;
+      document.getElementById("dunkClockReadout").textContent = `${b.sec.toFixed(1)}s`;
+      const fill = document.getElementById("dunkMeterFill");
+      fill.style.width = "100%";
+      fill.style.backgroundColor = "#15803D";
+      const badge = document.getElementById("dunkStatusBadge");
+      badge.textContent = "SAFE";
+      badge.className = "badge badge-green";
+    }
+
+    function runBiscuitDunk() {
+      if (state.dunkHandle) clearInterval(state.dunkHandle);
+      const b = BISCUITS.find(x => x.id === state.biscuitId) || BISCUITS[1];
+      let left = b.sec;
+      let pullAnnounced = false;
+      const fill = document.getElementById("dunkMeterFill");
+      const clock = document.getElementById("dunkClockReadout");
+      const badge = document.getElementById("dunkStatusBadge");
+
+      badge.textContent = "SUBMERGED...";
+      badge.className = "badge badge-sky";
+      announceSR(`Dunking ${b.name} for ${b.sec} seconds.`);
+
+      state.dunkHandle = setInterval(() => {
+        left = Math.max(0, left - 0.1);
+        const pct = (left / b.sec) * 100;
+        clock.textContent = `${left.toFixed(1)}s`;
+        fill.style.width = `${pct}%`;
+
+        if (pct > 45) {
+          fill.style.backgroundColor = "#15803D";
+        } else if (pct > 15) {
+          fill.style.backgroundColor = "#D97706";
+          badge.textContent = "PULL NOW!";
+          badge.className = "badge badge-amber";
+          if (!pullAnnounced) { pullAnnounced = true; announceSR("Pull biscuit now!", "assertive"); }
+        } else {
+          fill.style.backgroundColor = "#DC2626";
+        }
+
+        if (left <= 0) {
+          clearInterval(state.dunkHandle);
+          badge.textContent = "COLLAPSED IN MUG";
+          badge.className = "badge badge-red";
+          showToast(`${b.name} collapsed! Deploy rescue teaspoon.`, true);
+        }
+      }, 100);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, speak = false) {
+      const el = document.getElementById("toastPill");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (speak) announceSR(msg);
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function wireEvents() {
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("topRegionBtn").addEventListener("click", () => switchTab("tabCupboard"));
+      document.getElementById("topModeBtn").addEventListener("click", () => switchTab("tabDunk"));
+      document.getElementById("exitSocietyBtn").addEventListener("click", exitHighSocietyMode);
+      document.getElementById("shuffleNewsBtn").addEventListener("click", () => {
+        state.newsOffset += 1;
+        renderTeaNews();
+        announceSR("Loaded next edition of The Weekly Steep.");
+      });
+
+      document.getElementById("openBrandDrawerBtn").addEventListener("click", (e) => openDrawer("brandDrawerBackdrop", e.currentTarget));
+      document.getElementById("openVesselDrawerBtn").addEventListener("click", (e) => openDrawer("vesselDrawerBackdrop", e.currentTarget));
+      document.getElementById("openMilkDrawerBtn").addEventListener("click", (e) => openDrawer("milkDrawerBackdrop", e.currentTarget));
+
+      document.querySelectorAll("[data-close-drawer]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          if (e.target === el || e.currentTarget.tagName === "BUTTON") closeDrawer(el.dataset.closeDrawer);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          ["brandDrawerBackdrop", "vesselDrawerBackdrop", "milkDrawerBackdrop"].forEach(id => {
+            if (!document.getElementById(id).classList.contains("hidden")) closeDrawer(id);
+          });
+        }
+      });
+
+      document.getElementById("startPauseBtn").addEventListener("click", toggleBrewTimer);
+      document.getElementById("resetTimerBtn").addEventListener("click", () => resetBrewTimer(false));
+      document.getElementById("nextFactBtn").addEventListener("click", advanceTrivia);
+
+      document.getElementById("quickSaveUsualBtn").addEventListener("click", saveMyUsual);
+      document.getElementById("quickLoadUsualBtn").addEventListener("click", () => loadMyUsual(false));
+      document.getElementById("saveUsualBtn").addEventListener("click", saveMyUsual);
+      document.getElementById("applyUsualBtn").addEventListener("click", () => { loadMyUsual(false); switchTab("tabBrew"); });
+
+      document.getElementById("teapotToggle").addEventListener("change", (e) => {
+        state.teapotMode = e.target.checked;
+        if (state.teapotMode) setInsulatedMugState(false, false);
+        renderVessels();
+        recalculateBrew();
+      });
+
+      document.getElementById("mashToggle").addEventListener("change", (e) => {
+        state.mashed = e.target.checked;
+        recalculateBrew();
+        announceSR(state.mashed ? "Aggressive spoon mashing enabled, minus 20 seconds" : "Spoon mashing disabled");
+      });
+
+      document.getElementById("royalWarrantTriggerBtn").addEventListener("click", handleRoyalCrestTap);
+
+      document.getElementById("bagFirstTile").addEventListener("click", () => {
+        state.milkFirst = false;
+        recalculateBrew();
+        closeDrawer("milkDrawerBackdrop");
+        announceSR("Tea bag first selected.");
+      });
+
+      document.getElementById("milkFirstTile").addEventListener("click", () => {
+        closeDrawer("milkDrawerBackdrop");
+        if (!state.milkFirst) {
+          document.getElementById("milkFirstModal").classList.remove("hidden");
+          document.getElementById("cancelMilkFirstBtn").focus();
+          announceSR("Milk First Interrogation warning opened.", "assertive");
+        }
+      });
+
+      document.getElementById("cancelMilkFirstBtn").addEventListener("click", () => {
+        state.milkFirst = false;
+        document.getElementById("milkFirstModal").classList.add("hidden");
+        recalculateBrew();
+        announceSR("Reverted to tea bag first.");
+      });
+
+      document.getElementById("confirmMilkFirstBtn").addEventListener("click", () => {
+        state.milkFirst = true;
+        document.getElementById("milkFirstModal").classList.add("hidden");
+        recalculateBrew();
+        showToast("Milk First logged (+35s thermal recovery penalty).", true);
+      });
+
+      document.getElementById("cornishJamBtn").addEventListener("click", () => {
+        state.sconeAllegiance = "Cornish (Jam First)";
+        document.getElementById("sconeModal").classList.add("hidden");
+        recalculateBrew();
+        showToast("Cornish Jam First recorded. Jolly good.", true);
+      });
+
+      document.getElementById("devonCreamBtn").addEventListener("click", () => {
+        state.sconeAllegiance = "Devonshire (Cream First)";
+        document.getElementById("sconeModal").classList.add("hidden");
+        recalculateBrew();
+        showToast("Devonshire Cream First recorded. Splendid.", true);
+      });
+
+      document.getElementById("refreshGridBtn").addEventListener("click", () => {
+        fetchRegionalGrid();
+        showToast("Refreshing regional NESO grid mix...", true);
+      });
+
+      document.getElementById("startDunkBtn").addEventListener("click", runBiscuitDunk);
+      document.getElementById("logCupBtn").addEventListener("click", logCurrentCup);
+      document.getElementById("resetLogBtn").addEventListener("click", () => {
+        state.dailyLog = { cups: 0, caf: 0, kcal: 0, milkMl: 0 };
+        try { localStorage.removeItem(STORAGE_KEY_LOG); } catch (e) {}
+        renderDailyLog();
+        showToast("Daily brew log cleared.", true);
+      });
+
+      document.getElementById("regionSelect").addEventListener("change", (e) => {
+        state.regionId = e.target.value;
+        recalculateBrew();
+        renderTeaNews();
+        fetchRegionalGrid();
+        const r = REGIONS.find(x => x.id === state.regionId);
+        announceSR(`Region changed to ${r.name}, ${r.hardness}`);
+      });
+
+      document.getElementById("descaleResetBtn").addEventListener("click", () => {
+        state.boilsSinceDescale = 0;
+        saveKettleBoils();
+        renderKettleScale();
+        showToast("Kettle descaled! Limescale counter reset to 0%.", true);
+      });
+
+      document.getElementById("rescuePushToggle").addEventListener("change", (e) => {
+        state.rescueEnabled = e.target.checked;
+        updateRescueUI();
+        announceSR(state.rescueEnabled ? "Rescue Me cold-tea push alerts enabled" : "Rescue Me alerts disabled");
+      });
+
+      document.getElementById("insulatedMugToggle").addEventListener("change", (e) => {
+        setInsulatedMugState(e.target.checked, true);
+        renderVessels();
+        recalculateBrew();
+        announceSR(state.insulatedMug ? "Insulated travel mug mode enabled, 25 minute rescue delay" : "Standard mug mode, 6 minute rescue delay");
+      });
+
+      document.getElementById("audioClinkToggle").addEventListener("change", (e) => {
+        state.audioClink = e.target.checked;
+        if (state.audioClink) playPorcelainClink(1);
+      });
+
+      document.getElementById("requestPushPermBtn").addEventListener("click", requestPushPermission);
+      document.getElementById("testRescuePushBtn").addEventListener("click", () => fireRescueNotification(true));
+    }
+
+    function runBootCheck() {
+      const regions = document.getElementById("regionSelect").options.length;
+      const brands = document.querySelectorAll("#classicBrandGrid button, #supermarketBrandGrid button").length;
+      const mugs = document.querySelectorAll("#mugGrid button").length;
+      const milks = document.querySelectorAll("#milkGrid button").length;
+      const tiers = document.querySelectorAll("#hobnobTiersList button").length;
+      document.getElementById("bootDiagBadge").textContent =
+        `PWA Alpha Verified · 5 Tabs · ${regions} Regions · ${brands} Brands · ${mugs} Mugs · ${milks} Milks · ${tiers} Biscuit Tiers`;
+    }
+
+    let deferredInstallPrompt = null;
+
+    function buildAppIconDataUrl() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
+
+        // Builder's Mahogany rounded square tile
+        ctx.fillStyle = "#7C2D12";
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 108);
+        ctx.fill();
+
+        // Warm subtle inner rim
+        ctx.strokeStyle = "#B45309";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.roundRect(22, 22, 468, 468, 92);
+        ctx.stroke();
+
+        // Steam wisps
+        ctx.strokeStyle = "#FDE68A";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        [195, 256, 317].forEach((x, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(x, 125 - (idx === 1 ? 14 : 0));
+          ctx.quadraticCurveTo(x - 16, 95, x + 6, 68);
+          ctx.stroke();
+        });
+
+        // Mug handle
+        ctx.strokeStyle = "#FBF7F2";
+        ctx.lineWidth = 28;
+        ctx.beginPath();
+        ctx.arc(365, 275, 58, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+
+        // Cream ceramic mug body
+        ctx.fillStyle = "#FBF7F2";
+        ctx.beginPath();
+        ctx.roundRect(132, 165, 236, 232, 38);
+        ctx.fill();
+
+        // Golden-amber tea liquid
+        ctx.fillStyle = "#D97706";
+        ctx.beginPath();
+        ctx.roundRect(148, 198, 204, 182, 26);
+        ctx.fill();
+
+        // Tea bag string & hanging tag
+        ctx.strokeStyle = "#7C2D12";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(268, 165);
+        ctx.quadraticCurveTo(310, 145, 336, 188);
+        ctx.stroke();
+
+        ctx.fillStyle = "#9A4717";
+        ctx.beginPath();
+        ctx.roundRect(318, 185, 36, 46, 7);
+        ctx.fill();
+
+        return canvas.toDataURL("image/png");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function initPwaSupport() {
+      const iconUrl = buildAppIconDataUrl();
+      if (iconUrl) {
+        const appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        appleIcon.href = iconUrl;
+        document.head.appendChild(appleIcon);
+
+        const stdIcon = document.createElement("link");
+        stdIcon.rel = "icon";
+        stdIcon.type = "image/png";
+        stdIcon.href = iconUrl;
+        document.head.appendChild(stdIcon);
+      }
+
+      // Dynamic Web App Manifest via Blob URL
+      try {
+        const manifestObj = {
+          name: "Proper Brew™ — British Tea Timer",
+          short_name: "Proper Brew",
+          description: "Zero-scroll British tea timer with live regional National Grid telemetry, water hardness chemistry, and biscuit dunk integrity.",
+          start_url: window.location.href,
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#EFE2D2",
+          theme_color: "#7C2D12",
+          icons: iconUrl ? [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }] : []
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+
+      // Inline Service Worker for offline kitchen caching when served over HTTPS or localhost
+      if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost")) {
+        try {
+          const swCode = `
+            const CACHE_NAME = 'proper-brew-alpha-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request).then((res) => {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        } catch (e) {}
+      }
+
+      // Detect standalone Home Screen mode vs Browser mode
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const badge = document.getElementById("pwaModeBadge");
+      const text = document.getElementById("pwaInstallInstructions");
+      if (isStandalone && badge && text) {
+        badge.textContent = "Installed · Full Screen";
+        badge.className = "badge badge-green";
+        text.innerHTML = "Running natively from your Home Screen with full-screen viewport, offline cache, and push alert support.";
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const installBtn = document.getElementById("pwaInstallBtn");
+        if (installBtn) {
+          installBtn.classList.remove("hidden");
+          installBtn.onclick = async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            installBtn.classList.add("hidden");
+          };
+        }
+      });
+    }
+
+    function boot() {
+      try {
+        initPwaSupport();
+        shuffleTriviaDeck(null);
+        renderRegions();
+        renderModes();
+        renderBrands();
+        renderVessels();
+        renderMilks();
+        renderBiscuits();
+        renderHobnobTiers();
+        renderTeaNews();
+        loadDailyLog();
+        loadKettleBoils();
+        loadMyUsual(true);
+        showCurrentTrivia(false);
+        updateBiscuitReadout();
+        updateRescueUI();
+        wireEvents();
+        recalculateBrew();
+        fetchRegionalGrid();
+        runBootCheck();
+      } catch (err) {
+        console.error("Boot error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>
